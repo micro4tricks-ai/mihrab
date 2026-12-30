@@ -88,6 +88,7 @@ final class AdhanPlan {
         if (auto && backgroundLocation(ctx)) {
             locate(ctx, (loc) -> {
                 try {
+                    if (loc == null) Log.i(TAG, "check: no location to be had");
                     if (loc != null) moveTo(ctx, in, loc.getLatitude(), loc.getLongitude(), loc.hasAccuracy() ? loc.getAccuracy() : 0, false);
                     else if (!byZone(ctx, in)) topUp(ctx, in, zoneChanged);
                 } catch (Exception e) { Log.w(TAG, "check", e); }
@@ -130,7 +131,7 @@ final class AdhanPlan {
         String country = city.getString(2);
         double dist = PrayerMath.km(place.optDouble("lat"), place.optDouble("lon"), lat, lon);
         boolean moved = !(dist < Math.max(MOVE_KM, accuracy / 1000)) || !tz.equals(place.optString("tz")) || !country.equals(place.optString("country"));
-        if (!moved) { topUp(ctx, in, false); return; }
+        if (!moved) { Log.i(TAG, "check: same place"); topUp(ctx, in, false); return; }
         place.put("lat", lat).put("lon", lon).put("tz", tz).put("country", country).put("near", near).put("byZone", byZone);
         prefs(ctx).edit().putString(INPUT, in.toString()).apply();
         Log.i(TAG, "the phone moved: alerts booked for the new place");
@@ -152,7 +153,10 @@ final class AdhanPlan {
 
     interface Fix { void got(Location loc); }
 
-    /** The phone's newest location, asked for afresh when the last one is old. */
+    /**
+     * The phone's newest location, asked for afresh when the last one is old: by Wi-Fi and cell towers
+     * first, then (a phone without them) by satellite, each for at most 15 seconds.
+     */
     private static void locate(Context ctx, Fix cb) {
         LocationManager lm = (LocationManager) ctx.getSystemService(Context.LOCATION_SERVICE);
         if (lm == null) { cb.got(null); return; }
@@ -166,23 +170,29 @@ final class AdhanPlan {
         final Location last = best;
         if (last != null && System.currentTimeMillis() - last.getTime() < STALE) { cb.got(last); return; }
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) { cb.got(last); return; }
-        String provider = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && lm.isProviderEnabled(LocationManager.FUSED_PROVIDER) ? LocationManager.FUSED_PROVIDER
-            : lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER) ? LocationManager.NETWORK_PROVIDER : null;
-        if (provider == null) { cb.got(last); return; }
+        java.util.ArrayList<String> ways = new java.util.ArrayList<>();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && lm.isProviderEnabled(LocationManager.FUSED_PROVIDER)) ways.add(LocationManager.FUSED_PROVIDER);
+        else if (lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) ways.add(LocationManager.NETWORK_PROVIDER);
+        if (lm.isProviderEnabled(LocationManager.GPS_PROVIDER)) ways.add(LocationManager.GPS_PROVIDER);
+        ask(ctx, lm, ways, 0, last, cb);
+    }
+
+    private static void ask(Context ctx, LocationManager lm, java.util.List<String> ways, int i, Location last, Fix cb) {
+        if (i >= ways.size()) { cb.got(last); return; }
         Handler h = new Handler(Looper.getMainLooper());
         CancellationSignal stop = new CancellationSignal();
         final boolean[] answered = { false };
-        Runnable timeout = () -> { if (!answered[0]) { answered[0] = true; stop.cancel(); cb.got(last); } };
-        h.postDelayed(timeout, 15000);
+        Runnable next = () -> { if (!answered[0]) { answered[0] = true; stop.cancel(); ask(ctx, lm, ways, i + 1, last, cb); } };
+        h.postDelayed(next, 15000);
         try {
-            lm.getCurrentLocation(provider, stop, ctx.getMainExecutor(), (loc) -> {
+            lm.getCurrentLocation(ways.get(i), stop, ctx.getMainExecutor(), (loc) -> {
                 if (answered[0]) return;
                 answered[0] = true;
-                h.removeCallbacks(timeout);
-                cb.got(loc != null ? loc : last);
+                h.removeCallbacks(next);
+                if (loc != null) cb.got(loc); else ask(ctx, lm, ways, i + 1, last, cb);
             });
         } catch (Exception e) {
-            if (!answered[0]) { answered[0] = true; h.removeCallbacks(timeout); cb.got(last); }
+            if (!answered[0]) { answered[0] = true; h.removeCallbacks(next); ask(ctx, lm, ways, i + 1, last, cb); }
         }
     }
 
