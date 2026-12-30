@@ -10,8 +10,10 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
- * The adhan times booked with the phone's alarm clock. The list (from js/native.js) is kept in
- * preferences so it can be booked again after a restart. Each item: { at, sound, title, body }.
+ * The prayer alerts booked with the phone's alarm clock. The list (from js/native.js, or worked out
+ * here by AdhanPlan.java) is kept in preferences so it can be booked again after a restart.
+ * Each item: { at, kind, title, body, ... }: kind "adhan" (or none) plays the adhan { sound, stop,
+ * silentOk }; kind "note" shows a notice { id }: the minutes before, the iqamah, or the chime.
  */
 final class AdhanAlarms {
 
@@ -19,9 +21,10 @@ final class AdhanAlarms {
     private static final String KEY = "items";
     private static final String COUNT = "count";
     private static final int BASE = 5000; // request codes 5000.. (PrayerWidget uses 7)
-    // Every request code ever used is below BASE + MAX (the app books 7 days of 5 prayers), so a
-    // cancel never trusts a stored count that a crash may have left too low.
-    private static final int MAX = 100;
+    // Every request code ever used is below BASE + MAX (7 days of 5 prayers, each with up to three
+    // alerts), so a cancel never trusts a stored count that a crash may have left too low.
+    private static final int MAX = 120;
+    private static final String LAST = "lastAt";
 
     private AdhanAlarms() {}
 
@@ -47,7 +50,7 @@ final class AdhanAlarms {
             // A broken list books nothing; the app sends a new one the next time it opens.
             items = new JSONArray();
         }
-        long now = System.currentTimeMillis();
+        long now = System.currentTimeMillis(), last = 0;
         for (int i = 0; i < items.length() && n < MAX; i++) {
             // One bad item is skipped; the others are still booked.
             try {
@@ -62,16 +65,27 @@ final class AdhanAlarms {
                     am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
                 }
                 n++;
+                last = Math.max(last, at);
             } catch (Exception e) {
                 // Skip this one.
             }
         }
-        p.edit().putInt(COUNT, n).apply();
+        p.edit().putInt(COUNT, n).putLong(LAST, last).apply();
+    }
+
+    /** The last instant on the list booked (0 when none). */
+    static long lastAt(Context ctx) {
+        return ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong(LAST, 0);
     }
 
     private static PendingIntent intent(Context ctx, int k, JSONObject it, int flags) {
         Intent i = new Intent(ctx, AdhanReceiver.class).setAction(AdhanReceiver.ACTION_PLAY);
-        if (it != null) {
+        if (it != null && "note".equals(it.optString("kind"))) {
+            i.setAction(AdhanReceiver.ACTION_NOTE);
+            i.putExtra("id", it.optInt("id", 1000));
+            i.putExtra("title", it.optString("title", ""));
+            i.putExtra("body", it.optString("body", ""));
+        } else if (it != null) {
             i.putExtra("sound", it.optString("sound", "adhan_madinah"));
             i.putExtra("title", it.optString("title", ""));
             i.putExtra("body", it.optString("body", ""));

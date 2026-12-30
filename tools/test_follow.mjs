@@ -1,0 +1,112 @@
+// The prayer times follow the device (js/astro.js): the place found on the device is kept on the
+// device only, a small wander of the GPS changes nothing, a real move or a new time zone changes the
+// times at once, and a city chosen far from home is never overridden.
+// Run: node --test tools/test_follow.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+const ASTRO = readFileSync(new URL('../js/astro.js', import.meta.url), 'utf8');
+
+// astro.js in a page of its own: `zone` is the device's time zone, `fix` the device's answer to
+// "where am I" (null: no answer), `perm` the browser's word on the permission.
+function page({ store = {}, zone = 'Asia/Riyadh', perm = 'granted' } = {}) {
+  const d = new Proxy(function () {}, { get: (t, k) => (k === 'hidden' ? true : k === Symbol.toPrimitive ? () => '' : d), set: () => true, apply: () => d });
+  const env = { zone, fix: null, events: 0, store };
+  // Intl.DateTimeFormat as the browser's, callable with or without `new`, with the device's own zone.
+  function DTF(loc, opt) {
+    const f = new Intl.DateTimeFormat(loc, opt), own = !(opt && opt.timeZone);
+    return new Proxy(f, { get: (t, k) => (k === 'resolvedOptions' ? () => Object.assign(t.resolvedOptions(), own ? { timeZone: env.zone } : {}) : typeof t[k] === 'function' ? t[k].bind(t) : t[k]) });
+  }
+  const intl = Object.create(Intl, { DateTimeFormat: { value: DTF } });
+  const ctx = {
+    Intl: intl, Date, Math, JSON, Number, String, Object, Array, Proxy, Promise, CustomEvent: class { constructor(n) { this.type = n; } },
+    console, setInterval() {}, setTimeout() {},
+    addEventListener() {}, dispatchEvent: (e) => { if (e.type === 'noon-place') env.events++; },
+    document: { getElementById: () => d, createElement: () => d, addEventListener() {}, documentElement: d, hidden: true },
+    localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } },
+    navigator: {
+      permissions: { query: async () => ({ state: perm }) },
+      geolocation: { getCurrentPosition: (ok, bad) => (env.fix ? ok({ coords: { latitude: env.fix[0], longitude: env.fix[1], accuracy: env.fix[2] || 30 } }) : bad({ code: 2 })) }
+    }
+  };
+  ctx.window = ctx;
+  ctx.noonI18n = { t: (s) => s, num: String, tp: (a, s) => s, dur: (h, m) => `${h}:${m}`, days: String, isEn: false, hijriLocale: 'ar-SA-u-ca-islamic-umalqura', locale: 'ar' };
+  vm.runInNewContext(ASTRO, ctx);
+  env.A = ctx.noonAstro;
+  env.place = () => env.A.snapshot(Date.now()).place;
+  return env;
+}
+const RIYADH = [24.7136, 46.6753], JEDDAH = [21.4858, 39.1925];
+const fromGps = (lat, lon, tz = 'Asia/Riyadh') => ({ 'noon-sweep-place': JSON.stringify({ country: 'SA', city: 2, method: '', asr: 1, custom: { name: 'موقعي (قرب الرياض)', near: 'الرياض', lat, lon, tz } }) });
+
+test('a place found on the device follows it: a wander of the GPS changes nothing, a journey changes the times', async () => {
+  const p = page({ store: fromGps(...RIYADH) });
+  const synced = p.store['noon-sweep-place'];
+  p.fix = [RIYADH[0] + 0.01, RIYADH[1]]; // about a kilometre
+  await p.A._follow.follow();
+  assert.equal(p.events, 1, 'the first fix of the device sets the place');
+  const fajrRiyadh = p.A.snapshot(Date.now()).today.fajr;
+  p.fix = [RIYADH[0] + 0.02, RIYADH[1] + 0.01];
+  await p.A._follow.follow();
+  assert.equal(p.events, 1, 'two kilometres is the GPS wandering: nothing changes');
+  p.fix = [RIYADH[0] + 0.07, RIYADH[1], 10000]; // eight kilometres, but read from the Wi-Fi to within ten
+  await p.A._follow.follow();
+  assert.equal(p.events, 1, 'a move smaller than the fix is good for changes nothing');
+  p.fix = JEDDAH;
+  await p.A._follow.follow();
+  assert.equal(p.events, 2, 'Riyadh to Jeddah changes the place');
+  assert.ok(Math.abs(p.place().lat - JEDDAH[0]) < 1e-9 && p.place().name.includes('جدة'), p.place().name);
+  const fajrJeddah = p.A.snapshot(Date.now()).today.fajr;
+  assert.ok((fajrJeddah - fajrRiyadh) * 60 > 20, `Fajr in Jeddah is later than in Riyadh (${(fajrJeddah - fajrRiyadh) * 60} minutes)`);
+  assert.equal(p.store['noon-sweep-place'], synced, 'the synced place is untouched: the computer at home stays where it is');
+  assert.equal(JSON.parse(p.store['noon-here']).country, 'SA');
+});
+
+test('a new time zone with no fix to be had: the first city of that zone stands in (a flight)', async () => {
+  const p = page({ store: fromGps(...RIYADH) });
+  p.fix = RIYADH;
+  await p.A._follow.follow();
+  p.zone = 'Africa/Cairo';
+  p.fix = null;
+  await p.A._follow.follow();
+  assert.equal(p.place().tz, 'Africa/Cairo');
+  assert.ok(p.place().name.includes('القاهرة'), p.place().name);
+  assert.equal(p.A.planInput().place.country, 'EG');
+});
+
+test('a city chosen by hand in another time zone is never overridden', async () => {
+  const p = page({ store: { 'noon-sweep-place': JSON.stringify({ country: 'SA', city: 0, method: '', asr: 1, custom: null }) }, zone: 'Europe/London' });
+  p.fix = [51.5074, -0.1278];
+  await p.A._follow.follow();
+  assert.equal(p.events, 0);
+  assert.equal(p.place().tz, 'Asia/Riyadh');
+  assert.equal(JSON.parse(p.store['noon-here'] || '{"auto":false}').auto, false);
+});
+
+test('a city in the device\'s own zone follows the device once the location may be read, never with a question', async () => {
+  const store = { 'noon-sweep-place': JSON.stringify({ country: 'SA', city: 2, method: '', asr: 1, custom: null }) };
+  const asked = page({ store: { ...store }, perm: 'prompt' });
+  asked.fix = JEDDAH;
+  await asked.A._follow.follow();
+  assert.equal(asked.events, 0, 'the permission was not given: nothing is asked, nothing moves');
+  const p = page({ store: { ...store } });
+  p.fix = JEDDAH;
+  await p.A._follow.follow();
+  assert.equal(p.events, 1);
+  assert.ok(p.place().name.includes('جدة'));
+});
+
+test('the method chosen by hand is kept on a journey; otherwise the new country\'s method is used', async () => {
+  const chosen = page({ store: { 'noon-sweep-place': JSON.stringify({ country: 'SA', city: 2, method: 'mwl', asr: 1, custom: { near: 'الرياض', lat: RIYADH[0], lon: RIYADH[1], tz: 'Asia/Riyadh' } }) } });
+  chosen.fix = [30.0444, 31.2357];
+  chosen.zone = 'Africa/Cairo';
+  await chosen.A._follow.follow();
+  assert.equal(chosen.place().methodKey, 'mwl');
+  const auto = page({ store: fromGps(...RIYADH) });
+  auto.fix = [30.0444, 31.2357];
+  auto.zone = 'Africa/Cairo';
+  await auto.A._follow.follow();
+  assert.equal(auto.place().methodKey, 'egypt');
+});

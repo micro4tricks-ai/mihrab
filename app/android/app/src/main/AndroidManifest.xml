@@ -132,4 +132,7 @@
     <!-- "Use my location" for prayer times. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Asked for only when the user turns on «the location with the app closed» (js/astro.js): the
+         prayer times then follow the phone on a journey (AdhanPlan.java). Read on the phone, sent nowhere. -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
 </manifest>

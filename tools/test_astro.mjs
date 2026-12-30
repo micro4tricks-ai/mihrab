@@ -14,7 +14,7 @@ function astro(place) {
   const ctx = {
     Intl, Date, Math, JSON, Number, String, Object, Array, Proxy, CustomEvent: class {},
     setInterval() {}, setTimeout() {},
-    document: { getElementById: () => dummy, createElement: () => dummy },
+    document: { getElementById: () => dummy, createElement: () => dummy, addEventListener() {}, hidden: true },
     localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } },
     navigator: {}
   };

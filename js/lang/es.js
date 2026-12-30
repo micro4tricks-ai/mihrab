@@ -1924,5 +1924,12 @@ window.noonI18n.use({
   'الرئاسة العامة للبحوث العلمية والإفتاء': "Presidencia General de Investigación Científica e Ifta",
   'الموقع الرسمي للشيخ ابن باز': "Sitio oficial del shaij Ibn Baz",
   'موقع الشيخ ابن عثيمين': "Sitio del shaij Ibn Uthaymin",
-  'الإسلام سؤال وجواب': "Islam Pregunta y Respuesta"
+  'الإسلام سؤال وجواب': "Islam Pregunta y Respuesta",
+  'حدّث الموقع تلقائياً إذا تنقّلت': "Actualizar la ubicación sola cuando me desplace",
+  'اسمح بالموقع والتطبيق مغلق': "Permitir la ubicación con la app cerrada",
+  'المواقيت للمدينة التي اخترتها، ولا تتغير إذا سافرت.': "Los horarios son los de la ciudad que elegiste y no cambian si viajas.",
+  'تتغير المواقيت والتاريخ وحدها إذا انتقلت إلى مكان آخر. موقعك يبقى على جهازك ولا يُرسل إلى أحد.': "Los horarios y la fecha cambian solos si vas a otro lugar. Tu ubicación se queda en tu dispositivo y no se envía a nadie.",
+  'اضغط «استخدم موقعي الحالي» مرة واحدة، لتتبع المواقيت مكانك من بعدها.': "Pulsa «Usar mi ubicación actual» una vez y desde entonces los horarios te seguirán.",
+  'تتبع المواقيت مكانك والتطبيق مغلق أيضاً.': "Los horarios te siguen también con la app cerrada.",
+  'ليتغير الأذان وأنت مسافر والتطبيق مغلق، اختر «السماح طوال الوقت» في الصفحة التي تفتح.': "Para que el adhan cambie mientras viajas con la app cerrada, elige «Permitir todo el tiempo» en la página que se abre."
 });

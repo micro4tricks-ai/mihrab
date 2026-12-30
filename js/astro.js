@@ -113,8 +113,10 @@
     }
     return { country: 'EG', city: 0, method: '', asr: 1, custom: null };
   }
+  let hadSaved = false;
   let P = (() => {
     try {
+      hadSaved = !!localStorage.getItem(PLACE_KEY);
       const saved = JSON.parse(localStorage.getItem(PLACE_KEY) || 'null');
       if (saved && COUNTRIES.some((c) => c.id === saved.country)) return Object.assign(guessPlace(), saved);
     } catch (_) {}
@@ -126,7 +128,31 @@
     try { localStorage.setItem(PLACE_KEY, JSON.stringify(P)); } catch (_) {}
   }
   const countryOf = (id) => COUNTRIES.find((c) => c.id === id) || COUNTRIES[0];
+  const deviceTz = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) { return ''; } };
+
+  // ---- this device's own place, when it follows the device ----
+  // Kept apart from the place above, which is synced: a phone on a journey must not move the
+  // computer at home. { auto, lat, lon, tz, country, city, near, at, zone }. `auto` starts on when
+  // the place came from the device, or was never chosen, or is a city in the device's own time zone
+  // (someone who chose Makkah while living in London keeps Makkah). A city chosen by hand turns it off.
+  const HERE_KEY = 'noon-here';
+  let H = null;
+  try { H = JSON.parse(localStorage.getItem(HERE_KEY) || 'null'); } catch (_) {}
+  if (!H || typeof H !== 'object') {
+    const c0 = countryOf(P.country), ct0 = c0.cities[P.city] || c0.cities[0];
+    const zone0 = P.custom ? P.custom.tz : (ct0[3] || c0.tz);
+    H = { auto: !hadSaved || !!(P.custom && P.custom.near) || zone0 === deviceTz() };
+  }
+  function saveHere() { try { localStorage.setItem(HERE_KEY, JSON.stringify(H)); } catch (_) {} }
+  const hasFix = () => !!H.auto && Number.isFinite(H.lat) && Number.isFinite(H.lon) && typeof H.tz === 'string' && H.tz !== '' && COUNTRIES.some((c) => c.id === H.country);
+
   function resolved() {
+    if (hasFix()) {
+      const c = countryOf(H.country);
+      const methodKey = P.method && METHODS[P.method] ? P.method : c.method;
+      const name = H.near ? `${T('موقعي')} (${T('قرب')} ${T(H.near)})` : T('موقعي');
+      return { name, country: countryName(c.ar), lat: H.lat, lon: H.lon, tz: H.tz, methodKey, asr: P.asr, auto: true };
+    }
     const c = countryOf(P.country);
     const methodKey = P.method && METHODS[P.method] ? P.method : c.method;
     if (P.custom) {
@@ -332,7 +358,7 @@
   }
 
   // ---- settings panel ----
-  const panel = $('placePanel'), selCountry = $('pCountry'), selCity = $('pCity'), selMethod = $('pMethod'), selAsr = $('pAsr');
+  const panel = $('placePanel'), selCountry = $('pCountry'), selCity = $('pCity'), selMethod = $('pMethod'), selAsr = $('pAsr'), autoBox = $('pAuto');
 
   function fillSelect(sel, items, value) {
     sel.replaceChildren(...items.map(([v, label]) => {
@@ -343,11 +369,14 @@
     sel.value = value;
   }
   function syncForm() {
-    const c = countryOf(P.country);
-    fillSelect(selCountry, COUNTRIES.map((x) => [x.id, countryName(x.ar)]), P.country);
+    const fix = hasFix();
+    const shownCountry = fix ? H.country : P.country, own = fix || !!P.custom;
+    const c = countryOf(shownCountry);
+    fillSelect(selCountry, COUNTRIES.map((x) => [x.id, countryName(x.ar)]), shownCountry);
     const cityItems = c.cities.map((ct, i) => [String(i), T(ct[0])]);
-    if (P.custom) cityItems.unshift(['custom', resolved().name]);
-    fillSelect(selCity, cityItems, P.custom ? 'custom' : String(P.city));
+    if (own) cityItems.unshift(['custom', resolved().name]);
+    fillSelect(selCity, cityItems, own ? 'custom' : String(P.city));
+    if (autoBox) { autoBox.checked = !!H.auto; autoHint(); backgroundRow(); }
     fillSelect(selMethod, [['', `${T('تلقائي حسب الدولة')} (${methodName(METHODS[c.method].ar)})`]].concat(Object.entries(METHODS).map(([k, m]) => [k, methodName(m.ar)])), P.method || '');
     selAsr.value = String(P.asr);
     $('placeName').textContent = resolved().name;
@@ -432,9 +461,11 @@
     window.dispatchEvent(new CustomEvent('noon-place'));
   }
 
-  selCountry.addEventListener('change', () => { P.country = selCountry.value; P.city = 0; P.custom = null; P.method = ''; changed(); });
+  // A country or city chosen by hand is where the times are for, until following is turned on again.
+  const byHand = () => { if (H.auto) { H.auto = false; saveHere(); } };
+  selCountry.addEventListener('change', () => { byHand(); P.country = selCountry.value; P.city = 0; P.custom = null; P.method = ''; changed(); });
   selCity.addEventListener('change', () => {
-    if (selCity.value !== 'custom') { P.city = Number(selCity.value); P.custom = null; }
+    if (selCity.value !== 'custom') { byHand(); P.city = Number(selCity.value); P.custom = null; }
     changed();
   });
   selMethod.addEventListener('change', () => { P.method = selMethod.value; changed(); });
@@ -444,8 +475,65 @@
   $('placeClose').addEventListener('click', closePanel);
   panel.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { ev.stopPropagation(); closePanel(); } });
 
+  // The nearest listed city: it gives the country (and so the method of calculation).
+  function nearest(lat, lon) {
+    let best = null;
+    for (const c of COUNTRIES) c.cities.forEach((ct, i) => {
+      const dist = Math.hypot(ct[1] - lat, (ct[2] - lon) * Math.cos(lat * D2R));
+      if (!best || dist < best.dist) best = { c, i, dist };
+    });
+    return best;
+  }
+  // Kilometres between two points (haversine).
+  function km(lat1, lon1, lat2, lon2) {
+    const a = dsin((lat2 - lat1) / 2) ** 2 + dcos(lat1) * dcos(lat2) * dsin((lon2 - lon1) / 2) ** 2;
+    return 12742 * Math.asin(Math.min(1, Math.sqrt(a)));
+  }
+  // A move this far changes the times by a minute or so; less is the GPS wandering.
+  const MOVE_KM = 5;
+  // Times and dates follow a new place at once: the clock, the calendar, the adhan booked on the phone.
+  function placeMoved() {
+    version++;
+    syncForm();
+    renderPanel();
+    window.dispatchEvent(new CustomEvent('noon-place'));
+  }
+  // A fix from the device: kept when it is the first, or far enough from the last, or in another zone.
+  // A fix that is only good to some kilometres (a computer reads it from the Wi-Fi around it) must
+  // move further than that before it counts.
+  function take(lat, lon, accuracy) {
+    const b = nearest(lat, lon);
+    const zone = deviceTz();
+    const tz = zone || b.c.cities[b.i][3] || b.c.tz;
+    const far = Math.max(MOVE_KM, (Number(accuracy) || 0) / 1000);
+    const moved = !hasFix() || km(H.lat, H.lon, lat, lon) >= far || H.tz !== tz || H.country !== b.c.id;
+    if (moved) Object.assign(H, { lat, lon, tz, country: b.c.id, city: b.i, near: b.c.cities[b.i][0] });
+    Object.assign(H, { auto: true, at: Date.now(), zone });
+    saveHere();
+    if (moved) placeMoved();
+    return moved;
+  }
+  // No fix to be had (no permission, location off, a computer without it), but the device's time zone
+  // is not the place's: the first listed city of that zone stands in, so at least the clock, the date
+  // and the times of the country are right.
+  function byZone() {
+    const zone = deviceTz();
+    if (!H.auto || !zone || zone === resolved().tz) return false;
+    for (const c of COUNTRIES) {
+      const i = c.cities.findIndex((ct) => (ct[3] || c.tz) === zone);
+      if (i < 0) continue;
+      const ct = c.cities[i];
+      Object.assign(H, { lat: ct[1], lon: ct[2], tz: zone, country: c.id, city: i, near: ct[0], at: Date.now(), zone });
+      saveHere();
+      placeMoved();
+      return true;
+    }
+    return false;
+  }
+
   // Location from the device (GPS on phones): the nearest listed city gives the country, the
-  // coordinates and time zone are your own. Used by the button and by the first-launch card.
+  // coordinates and time zone are your own. Used by the button and by the first-launch card, and
+  // from then on the times follow the device (see follow()).
   // `stale()` (optional) says the answer is no longer wanted: someone chose a city meanwhile.
   function locate(stale) {
     const msg = $('pLocateMsg');
@@ -454,16 +542,15 @@
     return new Promise((resolve) => navigator.geolocation.getCurrentPosition((pos) => {
       if (stale && stale()) { resolve('cancelled'); return; }
       const { latitude: lat, longitude: lon } = pos.coords;
-      let best = null;
-      for (const c of COUNTRIES) c.cities.forEach((ct, i) => {
-        const dist = Math.hypot(ct[1] - lat, (ct[2] - lon) * Math.cos(lat * D2R));
-        if (!best || dist < best.dist) best = { c, i, dist };
-      });
+      const best = nearest(lat, lon);
       let tz = best.c.cities[best.i][3] || best.c.tz;
       try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (_) {}
+      // The synced place too, as before: a device that does not follow keeps this spot.
       P.country = best.c.id;
       P.city = best.i;
       P.custom = { name: `موقعي (قرب ${best.c.cities[best.i][0]})`, near: best.c.cities[best.i][0], lat, lon, tz };
+      Object.assign(H, { auto: true, lat, lon, tz, country: best.c.id, city: best.i, near: best.c.cities[best.i][0], at: Date.now(), zone: deviceTz() });
+      saveHere();
       msg.textContent = T('تم تحديد موقعك.');
       changed();
       resolve('ok');
@@ -472,6 +559,79 @@
       resolve('denied');
     }, { timeout: 10000, maximumAge: 600000 }));
   }
+
+  // ---- following the device ----
+  // Asked without a word only where the answer cannot open a question: the permission is known to be
+  // given (the app's own check, or the browser's), or on the phone a fix was given here before.
+  const isApp = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  async function mayAsk() {
+    if (!navigator.geolocation) return false;
+    const Adhan = isApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.Adhan;
+    if (Adhan && Adhan.location) {
+      try { const r = await Adhan.location(); return !!(r && (r.fine || r.coarse)); } catch (_) {}
+    }
+    if (isApp()) return Number.isFinite(H.lat) && !H.byZone;
+    try { const s = await navigator.permissions.query({ name: 'geolocation' }); return s.state === 'granted'; } catch (_) { return false; }
+  }
+  let following = false, lastTry = 0;
+  async function follow() {
+    if (!H.auto || following) return;
+    following = true; lastTry = Date.now();
+    try {
+      if (!(await mayAsk())) { byZone(); return; }
+      await new Promise((resolve) => navigator.geolocation.getCurrentPosition((pos) => {
+        take(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
+        resolve();
+      }, () => { byZone(); resolve(); }, { enableHighAccuracy: false, timeout: 20000, maximumAge: 15 * 60000 }));
+    } finally { following = false; }
+  }
+  // On opening, on coming back to the app, at once when the device's time zone changes (a flight),
+  // and every half hour while it runs (the computer's window may sit hidden beside the clock).
+  setTimeout(follow, 3000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastTry > 10 * 60000) follow(); });
+  let zoneSeen = deviceTz();
+  setInterval(() => {
+    const z = deviceTz();
+    if (z !== zoneSeen) { zoneSeen = z; follow(); return; }
+    if (Date.now() - lastTry > 30 * 60000) follow();
+  }, 60000);
+
+  // The switch in the panel.
+  function autoHint() {
+    const h = $('pAutoHint');
+    if (!h) return;
+    h.textContent = !H.auto ? T('المواقيت للمدينة التي اخترتها، ولا تتغير إذا سافرت.')
+      : hasFix() ? T('تتغير المواقيت والتاريخ وحدها إذا انتقلت إلى مكان آخر. موقعك يبقى على جهازك ولا يُرسل إلى أحد.')
+      : T('اضغط «استخدم موقعي الحالي» مرة واحدة، لتتبع المواقيت مكانك من بعدها.');
+  }
+  // On the phone: the location with the app closed, so the adhan follows a journey even when the app
+  // is not opened (AdhanPlan.java). Offered once the times follow the device; Android asks the person.
+  async function backgroundRow() {
+    const row = $('pBg'), hint = $('pBgHint'), ask = $('pBgAsk');
+    const Adhan = isApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.Adhan;
+    if (!row || !Adhan || !Adhan.location || !H.auto || !hasFix()) { if (row) row.hidden = true; return; }
+    let r = null;
+    try { r = await Adhan.location(); } catch (_) {}
+    if (!r || !(r.fine || r.coarse)) { row.hidden = true; return; }
+    row.hidden = false;
+    ask.hidden = !!r.background;
+    hint.textContent = r.background ? T('تتبع المواقيت مكانك والتطبيق مغلق أيضاً.')
+      : T('ليتغير الأذان وأنت مسافر والتطبيق مغلق، اختر «السماح طوال الوقت» في الصفحة التي تفتح.');
+  }
+  const bgAsk = $('pBgAsk');
+  if (bgAsk) bgAsk.addEventListener('click', async () => {
+    const Adhan = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Adhan;
+    try { if (Adhan && Adhan.askBackground) await Adhan.askBackground(); } catch (_) {}
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !panel.hidden) backgroundRow(); });
+
+  if (autoBox) autoBox.addEventListener('change', () => {
+    H.auto = autoBox.checked;
+    saveHere();
+    if (H.auto) { if (hasFix()) placeMoved(); follow(); } else placeMoved();
+    autoHint();
+  });
+
   $('pLocate').addEventListener('click', () => locate());
 
   setInterval(renderPanel, 15000);
@@ -479,7 +639,22 @@
   window.noonAstro = {
     tzOffset: (epoch) => tzOffset(epoch, resolved().tz),
     snapshot,
-    open: openPanel
+    open: openPanel,
+    // For the phone's own booking when the app is closed (js/native.js → AdhanPlan.java).
+    planInput: () => {
+      const place = resolved();
+      return {
+        place: Object.assign({ lat: place.lat, lon: place.lon, tz: place.tz, auto: !!H.auto, country: hasFix() ? H.country : P.country },
+          hasFix() && Number.isInteger(H.city) ? { near: COUNTRIES.slice(0, COUNTRIES.findIndex((c) => c.id === H.country)).reduce((n, c) => n + c.cities.length, 0) + H.city } : {}),
+        method: P.method && METHODS[P.method] ? P.method : '', asr: P.asr, offsets: P.offsets || {},
+        methods: METHODS,
+        // [latitude, longitude, country id, time zone]: the nearest city gives the country of a new spot.
+        cities: COUNTRIES.flatMap((c) => c.cities.map((ct) => [ct[1], ct[2], c.id, ct[3] || c.tz])),
+        cityNames: COUNTRIES.flatMap((c) => c.cities.map((ct) => ct[0])),
+        countryMethod: Object.fromEntries(COUNTRIES.map((c) => [c.id, c.method]))
+      };
+    },
+    _follow: { take, byZone, follow, here: () => H, km, MOVE_KM }
   };
   syncForm();
 })();

@@ -1924,5 +1924,12 @@ window.noonI18n.use({
   'الرئاسة العامة للبحوث العلمية والإفتاء': "Kepresidenan Umum Riset Ilmiah dan Ifta",
   'الموقع الرسمي للشيخ ابن باز': "Situs resmi Syekh Ibnu Baz",
   'موقع الشيخ ابن عثيمين': "Situs Syekh Ibnu Utsaimin",
-  'الإسلام سؤال وجواب': "Islam Soal Jawab"
+  'الإسلام سؤال وجواب': "Islam Soal Jawab",
+  'حدّث الموقع تلقائياً إذا تنقّلت': "Perbarui lokasi otomatis saat saya berpindah",
+  'اسمح بالموقع والتطبيق مغلق': "Izinkan lokasi saat aplikasi tertutup",
+  'المواقيت للمدينة التي اخترتها، ولا تتغير إذا سافرت.': "Waktu salat mengikuti kota yang Anda pilih dan tidak berubah saat Anda bepergian.",
+  'تتغير المواقيت والتاريخ وحدها إذا انتقلت إلى مكان آخر. موقعك يبقى على جهازك ولا يُرسل إلى أحد.': "Waktu salat dan tanggal berubah sendiri saat Anda pindah ke tempat lain. Lokasi Anda tetap di perangkat dan tidak dikirim ke siapa pun.",
+  'اضغط «استخدم موقعي الحالي» مرة واحدة، لتتبع المواقيت مكانك من بعدها.': "Ketuk “Gunakan lokasi saya saat ini” sekali, lalu waktu salat akan mengikuti Anda.",
+  'تتبع المواقيت مكانك والتطبيق مغلق أيضاً.': "Waktu salat mengikuti Anda meski aplikasi tertutup.",
+  'ليتغير الأذان وأنت مسافر والتطبيق مغلق، اختر «السماح طوال الوقت» في الصفحة التي تفتح.': "Agar azan ikut berubah saat Anda bepergian dengan aplikasi tertutup, pilih “Izinkan sepanjang waktu” di halaman yang terbuka."
 });
