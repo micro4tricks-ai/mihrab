@@ -163,13 +163,20 @@
       // An edit like any other for js/sync.js (not watching yet): stamped now, so the cleaned place
       // wins over the account's copy and replaces it there.
       const META = 'noon-sweep-sync-meta', m = JSON.parse(localStorage.getItem(META) || 'null');
-      if (m && typeof m === 'object') { m.ts = m.ts || {}; m.ts[PLACE_KEY] = Date.now(); localStorage.setItem(META, JSON.stringify(m)); }
-      // And out of another account's data kept on this device (js/sync.js BACKUP_KEY).
-      const BK = 'noon-sweep-sync-backup', b = JSON.parse(localStorage.getItem(BK) || 'null');
-      const v = b && b.values && b.values[PLACE_KEY] ? JSON.parse(b.values[PLACE_KEY]) : null;
-      if (v && v.custom) { v.custom = null; b.values[PLACE_KEY] = JSON.stringify(v); localStorage.setItem(BK, JSON.stringify(b)); }
+      // Its last agreed copy goes too: without it the newer stamp decides, and the cleaned place wins.
+      if (m && typeof m === 'object') {
+        m.ts = m.ts || {}; m.ts[PLACE_KEY] = Date.now();
+        if (m.agreed && typeof m.agreed === 'object') delete m.agreed[PLACE_KEY];
+        localStorage.setItem(META, JSON.stringify(m));
+      }
     } catch (_) {}
   }
+  // Nor in another account's data kept on this device (js/sync.js BACKUP_KEY), looked at every time.
+  try {
+    const BK = 'noon-sweep-sync-backup', b = JSON.parse(localStorage.getItem(BK) || 'null');
+    const v = b && b.values && typeof b.values[PLACE_KEY] === 'string' ? JSON.parse(b.values[PLACE_KEY]) : null;
+    if (v && v.custom) { v.custom = null; b.values[PLACE_KEY] = JSON.stringify(v); localStorage.setItem(BK, JSON.stringify(b)); }
+  } catch (_) {}
   const hasFix = () => !!H.auto && Number.isFinite(H.lat) && Number.isFinite(H.lon) && typeof H.tz === 'string' && H.tz !== '' && COUNTRIES.some((c) => c.id === H.country);
 
   function resolved() {
@@ -565,7 +572,7 @@
     const msg = $('pLocateMsg');
     if (!navigator.geolocation) { msg.textContent = T('المتصفح لا يدعم تحديد الموقع. اختر المدينة من القائمة.'); return Promise.resolve('unsupported'); }
     msg.textContent = T('جارٍ تحديد موقعك…');
-    return new Promise((resolve) => navigator.geolocation.getCurrentPosition((pos) => {
+    return new Promise((resolve) => where((pos) => {
       if (stale && stale()) { resolve('cancelled'); return; }
       const { latitude: lat, longitude: lon } = pos.coords;
       const best = nearest(lat, lon);
@@ -584,6 +591,15 @@
       msg.textContent = T('تعذّر الوصول إلى موقعك. اختر الدولة والمدينة من القائمة.');
       resolve('denied');
     }, { timeout: 10000, maximumAge: 600000 }));
+  }
+
+  // The device's position: the quick, coarse answer first (Wi-Fi and cell towers); a device without one
+  // (no network location, as an emulator or a phone without its maker's services) is asked by satellite.
+  function where(ok, bad, opts) {
+    navigator.geolocation.getCurrentPosition(ok, (err) => {
+      if (err && err.code === 1) { bad(err); return; }
+      navigator.geolocation.getCurrentPosition(ok, bad, Object.assign({}, opts, { enableHighAccuracy: true, timeout: 30000 }));
+    }, opts);
   }
 
   // ---- following the device ----
@@ -605,7 +621,7 @@
     following = true; lastTry = Date.now();
     try {
       if (!(await mayAsk())) { byZone(); return; }
-      await new Promise((resolve) => navigator.geolocation.getCurrentPosition((pos) => {
+      await new Promise((resolve) => where((pos) => {
         take(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
         resolve();
       }, () => { byZone(); resolve(); }, { enableHighAccuracy: false, timeout: 20000, maximumAge: 15 * 60000 }));

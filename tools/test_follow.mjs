@@ -117,12 +117,19 @@ test('the method chosen by hand is kept on a journey; otherwise the new country\
 
 test('the exact spot an older version synced is cleaned as an edit, so it replaces the account\'s copy', () => {
   const store = fromGps(...RIYADH);
-  store['noon-sweep-sync-meta'] = JSON.stringify({ ts: { 'noon-sweep-place': 1000 }, base: {}, tombs: {} });
+  store['noon-sweep-sync-meta'] = JSON.stringify({ ts: { 'noon-sweep-place': 1000 }, base: {}, tombs: {}, agreed: { 'noon-sweep-place': store['noon-sweep-place'] } });
   store['noon-sweep-sync-backup'] = JSON.stringify({ values: { 'noon-sweep-place': store['noon-sweep-place'] } });
   const before = Date.now();
   page({ store });
   assert.ok(JSON.parse(store['noon-sweep-sync-meta']).ts['noon-sweep-place'] >= before, 'stamped as a new edit');
   assert.equal(JSON.parse(store['noon-sweep-place']).custom, null);
   assert.equal(JSON.parse(JSON.parse(store['noon-sweep-sync-backup']).values['noon-sweep-place']).custom, null);
-  assert.ok(!/24\.71|46\.67/.test(store['noon-sweep-place'] + store['noon-sweep-sync-backup']));
+  assert.ok(!/24\.71|46\.67/.test(store['noon-sweep-place'] + store['noon-sweep-sync-backup'] + store['noon-sweep-sync-meta']));
+});
+
+test('another account\'s data kept on the device loses its coordinates even when this place has none', () => {
+  const store = { 'noon-sweep-place': JSON.stringify({ country: 'SA', city: 2, method: '', asr: 1, custom: null }) };
+  store['noon-sweep-sync-backup'] = JSON.stringify({ values: { 'noon-sweep-place': fromGps(...RIYADH)['noon-sweep-place'] } });
+  page({ store });
+  assert.ok(!/24\.71|46\.67/.test(store['noon-sweep-sync-backup']));
 });
