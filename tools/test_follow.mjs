@@ -43,24 +43,28 @@ const fromGps = (lat, lon, tz = 'Asia/Riyadh') => ({ 'noon-sweep-place': JSON.st
 
 test('a place found on the device follows it: a wander of the GPS changes nothing, a journey changes the times', async () => {
   const p = page({ store: fromGps(...RIYADH) });
+  // The exact spot an older version put in the synced place moved to this device; the synced place keeps the city.
   const synced = p.store['noon-sweep-place'];
+  assert.equal(JSON.parse(synced).custom, null);
+  assert.equal(JSON.parse(p.store['noon-here']).lat, RIYADH[0]);
+  assert.ok(p.place().auto && p.place().name.includes('الرياض'), p.place().name);
+  const fajrRiyadh = p.A.snapshot(Date.now()).today.fajr;
   p.fix = [RIYADH[0] + 0.01, RIYADH[1]]; // about a kilometre
   await p.A._follow.follow();
-  assert.equal(p.events, 1, 'the first fix of the device sets the place');
-  const fajrRiyadh = p.A.snapshot(Date.now()).today.fajr;
   p.fix = [RIYADH[0] + 0.02, RIYADH[1] + 0.01];
   await p.A._follow.follow();
-  assert.equal(p.events, 1, 'two kilometres is the GPS wandering: nothing changes');
+  assert.equal(p.events, 0, 'one or two kilometres is the GPS wandering: nothing changes');
   p.fix = [RIYADH[0] + 0.07, RIYADH[1], 10000]; // eight kilometres, but read from the Wi-Fi to within ten
   await p.A._follow.follow();
-  assert.equal(p.events, 1, 'a move smaller than the fix is good for changes nothing');
+  assert.equal(p.events, 0, 'a move smaller than the fix is good for changes nothing');
   p.fix = JEDDAH;
   await p.A._follow.follow();
-  assert.equal(p.events, 2, 'Riyadh to Jeddah changes the place');
+  assert.equal(p.events, 1, 'Riyadh to Jeddah changes the place');
   assert.ok(Math.abs(p.place().lat - JEDDAH[0]) < 1e-9 && p.place().name.includes('جدة'), p.place().name);
   const fajrJeddah = p.A.snapshot(Date.now()).today.fajr;
   assert.ok((fajrJeddah - fajrRiyadh) * 60 > 20, `Fajr in Jeddah is later than in Riyadh (${(fajrJeddah - fajrRiyadh) * 60} minutes)`);
   assert.equal(p.store['noon-sweep-place'], synced, 'the synced place is untouched: the computer at home stays where it is');
+  assert.ok(!/21\.48|39\.19/.test(p.store['noon-sweep-place']), 'no coordinates in the synced place');
   assert.equal(JSON.parse(p.store['noon-here']).country, 'SA');
 });
 

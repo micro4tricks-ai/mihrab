@@ -144,6 +144,22 @@
     H = { auto: !hadSaved || !!(P.custom && P.custom.near) || zone0 === deviceTz() };
   }
   function saveHere() { try { localStorage.setItem(HERE_KEY, JSON.stringify(H)); } catch (_) {} }
+  // Before 3.1 «Use my location» put the exact spot in the synced place. It moves to this device
+  // (if it has none of its own), and the synced place keeps the nearest listed city.
+  if (P.custom && P.custom.near && Number.isFinite(P.custom.lat) && Number.isFinite(P.custom.lon)) {
+    const old = P.custom;
+    if (!Number.isFinite(H.lat)) {
+      let best = null;
+      for (const c of COUNTRIES) c.cities.forEach((ct, i) => {
+        const dist = Math.hypot(ct[1] - old.lat, (ct[2] - old.lon) * Math.cos(old.lat * Math.PI / 180));
+        if (!best || dist < best.dist) best = { c, i, dist };
+      });
+      if (best) Object.assign(H, { lat: old.lat, lon: old.lon, tz: old.tz || best.c.cities[best.i][3] || best.c.tz, country: best.c.id, city: best.i, near: best.c.cities[best.i][0], at: Date.now() });
+    }
+    P.custom = null;
+    saveHere();
+    try { localStorage.setItem(PLACE_KEY, JSON.stringify(P)); } catch (_) {}
+  }
   const hasFix = () => !!H.auto && Number.isFinite(H.lat) && Number.isFinite(H.lon) && typeof H.tz === 'string' && H.tz !== '' && COUNTRIES.some((c) => c.id === H.country);
 
   function resolved() {
@@ -545,10 +561,10 @@
       const best = nearest(lat, lon);
       let tz = best.c.cities[best.i][3] || best.c.tz;
       try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (_) {}
-      // The synced place too, as before: a device that does not follow keeps this spot.
+      // The synced place gets the nearest listed city only: the exact spot stays on this device.
       P.country = best.c.id;
       P.city = best.i;
-      P.custom = { name: `موقعي (قرب ${best.c.cities[best.i][0]})`, near: best.c.cities[best.i][0], lat, lon, tz };
+      P.custom = null;
       Object.assign(H, { auto: true, lat, lon, tz, country: best.c.id, city: best.i, near: best.c.cities[best.i][0], at: Date.now(), zone: deviceTz() });
       saveHere();
       msg.textContent = T('تم تحديد موقعك.');

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 6 to 11: the phone's own backup keeps everything but the prayer alerts' list, which holds
+     the place the phone was last in (AdhanPlan.java) and is worked out again on the next start. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="noon_adhan.xml" />
+</full-backup-content>

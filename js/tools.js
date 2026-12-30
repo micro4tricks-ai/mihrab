@@ -268,7 +268,8 @@
   function backup(root, backBtn) {
     head(root, backBtn, 'نسخة احتياطية', 'احفظ مهامك وإعداداتك وقراءتك في ملف، واسترجعها على أي جهاز من غير حساب.');
     // Never the sign-in (the session and whatever the sync library keeps beside it): a backup file may be shared.
-    const private_ = (k) => k.startsWith('noon-sweep-auth');
+    // The sign-in and the device's own location (js/astro.js noon-here) never leave the device in a backup.
+    const private_ = (k) => k.startsWith('noon-sweep-auth') || k === 'noon-here';
     const keys = () => Object.keys(localStorage).filter((k) => k.startsWith('noon-') && !private_(k));
     const save = button('btn btn-primary', T('حفظ نسخة احتياطية'), async () => {
       const data = { app: 'muslim-todo-list', v: 1, at: new Date().toISOString(), items: {} };
