@@ -1779,5 +1779,12 @@ window.noonI18n.use({
   'الرئاسة العامة للبحوث العلمية والإفتاء': "The General Presidency of Scholarly Research and Ifta",
   'الموقع الرسمي للشيخ ابن باز': "The official site of Shaykh Ibn Baz",
   'موقع الشيخ ابن عثيمين': "The site of Shaykh Ibn Uthaymin",
-  'الإسلام سؤال وجواب': "Islam Question & Answer"
+  'الإسلام سؤال وجواب': "Islam Question & Answer",
+  'حدّث الموقع تلقائياً إذا تنقّلت': "Update the location by itself when I move",
+  'اسمح بالموقع والتطبيق مغلق': "Allow the location while the app is closed",
+  'المواقيت للمدينة التي اخترتها، ولا تتغير إذا سافرت.': "The times are for the city you chose, and stay so when you travel.",
+  'تتغير المواقيت والتاريخ وحدها إذا انتقلت إلى مكان آخر. موقعك يبقى على جهازك ولا يُرسل إلى أحد.': "The times and the date change by themselves when you move to another place. Your location stays on your device and is sent to no one.",
+  'اضغط «استخدم موقعي الحالي» مرة واحدة، لتتبع المواقيت مكانك من بعدها.': "Tap “Use my current location” once, and the times follow you from then on.",
+  'تتبع المواقيت مكانك والتطبيق مغلق أيضاً.': "The times follow you even while the app is closed.",
+  'ليتغير الأذان وأنت مسافر والتطبيق مغلق، اختر «السماح طوال الوقت» في الصفحة التي تفتح.': "For the adhan to change while you travel with the app closed, choose “Allow all the time” on the page that opens."
 });

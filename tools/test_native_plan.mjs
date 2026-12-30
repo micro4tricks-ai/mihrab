@@ -100,7 +100,13 @@ async function booked(place, now, alerts) {
       getPending: async () => ({ notifications: [] }), cancel: async () => {},
       schedule: async ({ notifications }) => { got.notices.push(...notifications); }
     },
-    Adhan: { schedule: async ({ items }) => { got.adhan = JSON.parse(items); }, addListener: listen },
+    // The app's alarm clock holds every prayer alert: the adhan, and the notices as { kind: 'note' }.
+    Adhan: { schedule: async ({ items, plan }) => {
+      const all = JSON.parse(items);
+      got.adhan = all.filter((x) => x.kind !== 'note');
+      got.notices = all.filter((x) => x.kind === 'note').map((x) => ({ id: x.id, title: x.title, body: x.body, schedule: { at: new Date(x.at) } }));
+      got.plan = plan ? JSON.parse(plan) : null;
+    }, addListener: listen },
     WidgetBridge: { update: async ({ data }) => { got.widget = JSON.parse(data); } }
   } };
   vm.runInNewContext(ASTRO, ctx);
@@ -108,7 +114,7 @@ async function booked(place, now, alerts) {
   vm.runInNewContext(NATIVE, ctx);
   assert.ok(ctx.noonNative, 'native.js did not start');
   // It books by itself when it loads; wait for that round to end.
-  for (let i = 0; i < 50 && !got.notices.length; i++) await new Promise((r) => setImmediate(r));
+  for (let i = 0; i < 50 && !got.adhan; i++) await new Promise((r) => setImmediate(r));
   return got;
 }
 const stamp = (tz, t) => { const w = wall(tz, t); return `${w.y}-${w.m}-${w.d} ${w.h}:${String(w.min).padStart(2, '0')}`; };

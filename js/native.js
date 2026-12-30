@@ -75,6 +75,8 @@
     return null;
   }
   // Notifications for the chime and the reminders (out), and the adhan times for the player (adhan).
+  // With the app's own alarm clock (Adhan), the notices go to it too, as { kind: 'note' } items, so the
+  // phone alone holds every prayer alert and can book them again when the app is closed (AdhanPlan.java).
   function plan() {
     const S = settings(), A = window.noonAstro;
     const out = [], adhan = [];
@@ -111,7 +113,38 @@
         }
       });
     });
+    if (Adhan) {
+      for (const n of out) adhan.push({ at: n.schedule.at.getTime(), kind: 'note', id: n.id, title: n.title, body: n.body });
+      adhan.sort((a, b) => a.at - b.at);
+      return { out: [], adhan };
+    }
     return { out, adhan };
+  }
+  // What the phone needs to book the alerts again by itself, in the app's language (AdhanPlan.java).
+  function planInput() {
+    const A = window.noonAstro;
+    if (!A || !A.planInput) return '';
+    const S = settings(), base = A.planInput();
+    const names = {}, due = {}, soon = {}, soonBody = {}, iq = {};
+    PRAYERS.forEach((k) => {
+      const name = T(NAMES[k]);
+      names[k] = name;
+      due[k] = `${T('حان وقت صلاة')} ${name}`;
+      soon[k] = `${T('اقتربت صلاة')} ${name}`;
+      soonBody[k] = `${T('باقي')} ${I.num(S.before)} ${T('دقيقة على صلاة')} ${name}. ${T('اختم ما بين يديك.')}`.trim();
+      iq[k] = `${T('الإقامة')}: ${name}`;
+    });
+    const zero = I.num(0), digits = zero !== '0' ? Array.from({ length: 10 }, (_, i) => I.num(i)).join('') : '';
+    const snap = A.snapshot(Date.now());
+    return JSON.stringify(Object.assign(base, {
+      settings: { enabled: S.enabled, notify: S.notify, before: S.before, sound: S.sound, fajrSound: S.fajrSound, iqamah: S.iqamah, iqamahBy: S.iqamahBy || null, silentOk: !!S.silentOk },
+      text: {
+        names, due, soon, soonBody, iq, dueBody: T('حيّ على الصلاة'), stop: T('إيقاف الأذان'), iqBody: T('قد قامت الصلاة، استووا واعتدلوا.'),
+        placeName: snap.place.name, mine: T('موقعي'), near: T('قرب'), cityNames: base.cityNames.map((n) => T(n)),
+        sep: I.sep, timesTitle: T('مواقيت الصلاة'), next: T('القادمة:'), empty: T('افتح التطبيق لتحديث المواقيت.'),
+        digits: digits.length === 10 ? digits : '', am: T('ص'), pm: T('م')
+      }
+    }));
   }
   let lastSig = null, busy = false, lastAdhan = '';
   async function schedulePrayers(force) {
@@ -124,10 +157,12 @@
       const { out: list, adhan } = planned;
       updateWidget();
       const adhanJson = JSON.stringify(adhan);
-      if (Adhan && adhanJson !== lastAdhan) { await quiet(Adhan.schedule({ items: adhanJson })); lastAdhan = adhanJson; }
+      const input = Adhan ? planInput() : '';
+      if (Adhan && adhanJson + input !== lastAdhan) { await quiet(Adhan.schedule({ items: adhanJson, plan: input })); lastAdhan = adhanJson + input; }
       const sig = list.map((n) => n.id + '@' + n.schedule.at.getTime() + n.title).join('|');
       if (sig === lastSig && !force) return;
       if (list.length && !(await permit(false))) return;
+      // With the app's alarm clock the list is empty: the notices booked here by older versions go.
       await channels;
       const pending = await LN.getPending();
       const old = (pending.notifications || []).filter((n) => n.id >= PRAYER_IDS[0] && n.id < PRAYER_IDS[1]).map((n) => ({ id: n.id }));

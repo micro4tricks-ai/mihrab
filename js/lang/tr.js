@@ -1924,5 +1924,12 @@ window.noonI18n.use({
   'الرئاسة العامة للبحوث العلمية والإفتاء': "İlmî Araştırmalar ve İftâ Genel Başkanlığı",
   'الموقع الرسمي للشيخ ابن باز': "Şeyh İbn Bâz'ın resmî sitesi",
   'موقع الشيخ ابن عثيمين': "Şeyh İbn Useymîn'in sitesi",
-  'الإسلام سؤال وجواب': "İslam Soru ve Cevap"
+  'الإسلام سؤال وجواب': "İslam Soru ve Cevap",
+  'حدّث الموقع تلقائياً إذا تنقّلت': "Yer değiştirdiğimde konumu kendiliğinden güncelle",
+  'اسمح بالموقع والتطبيق مغلق': "Uygulama kapalıyken konuma izin ver",
+  'المواقيت للمدينة التي اخترتها، ولا تتغير إذا سافرت.': "Vakitler seçtiğiniz şehre göredir; seyahat ettiğinizde değişmez.",
+  'تتغير المواقيت والتاريخ وحدها إذا انتقلت إلى مكان آخر. موقعك يبقى على جهازك ولا يُرسل إلى أحد.': "Başka bir yere geçtiğinizde vakitler ve tarih kendiliğinden değişir. Konumunuz cihazınızda kalır, kimseye gönderilmez.",
+  'اضغط «استخدم موقعي الحالي» مرة واحدة، لتتبع المواقيت مكانك من بعدها.': "“Mevcut konumumu kullan”a bir kez dokunun; vakitler bundan sonra sizi takip eder.",
+  'تتبع المواقيت مكانك والتطبيق مغلق أيضاً.': "Vakitler uygulama kapalıyken de sizi takip eder.",
+  'ليتغير الأذان وأنت مسافر والتطبيق مغلق، اختر «السماح طوال الوقت» في الصفحة التي تفتح.': "Uygulama kapalıyken seyahat ederken ezanın da değişmesi için açılan sayfada “Her zaman izin ver”i seçin."
 });
