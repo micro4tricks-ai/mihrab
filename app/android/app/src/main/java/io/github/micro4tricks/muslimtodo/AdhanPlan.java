@@ -61,8 +61,16 @@ final class AdhanPlan {
         AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
         if (am == null) return;
         Intent i = new Intent(ctx, AdhanReceiver.class).setAction(ACTION_CHECK);
+        // Set once: setting it again would push the next check back each time.
+        if (PendingIntent.getBroadcast(ctx, 4997, i, PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE) != null) return;
         PendingIntent pi = PendingIntent.getBroadcast(ctx, 4997, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         am.setInexactRepeating(AlarmManager.RTC, System.currentTimeMillis() + AlarmManager.INTERVAL_HALF_HOUR, AlarmManager.INTERVAL_HALF_HOUR, pi);
+    }
+
+    /** The place the phone last booked for (the page takes it when it is newer than its own), or null. */
+    static JSONObject place(Context ctx) {
+        JSONObject in = input(ctx);
+        return in == null ? null : in.optJSONObject("place");
     }
 
     static boolean granted(Context ctx, String perm) {
@@ -86,7 +94,9 @@ final class AdhanPlan {
         JSONObject place = in.optJSONObject("place");
         boolean auto = place != null && place.optBoolean("auto", false);
         if (auto && backgroundLocation(ctx)) {
-            locate(ctx, (loc) -> {
+            // A change of zone or clock comes as a broadcast that must end within about ten seconds;
+            // the half-hourly check and a restart may take longer.
+            locate(ctx, zoneChanged ? 7000 : 30000, (loc) -> {
                 try {
                     if (loc == null) Log.i(TAG, "check: no location to be had");
                     if (loc != null) moveTo(ctx, in, loc.getLatitude(), loc.getLongitude(), loc.hasAccuracy() ? loc.getAccuracy() : 0, false);
@@ -132,7 +142,7 @@ final class AdhanPlan {
         double dist = PrayerMath.km(place.optDouble("lat"), place.optDouble("lon"), lat, lon);
         boolean moved = !(dist < Math.max(MOVE_KM, accuracy / 1000)) || !tz.equals(place.optString("tz")) || !country.equals(place.optString("country"));
         if (!moved) { Log.i(TAG, "check: same place"); topUp(ctx, in, false); return; }
-        place.put("lat", lat).put("lon", lon).put("tz", tz).put("country", country).put("near", near).put("byZone", byZone);
+        place.put("lat", lat).put("lon", lon).put("tz", tz).put("country", country).put("near", near).put("byZone", byZone).put("at", System.currentTimeMillis());
         prefs(ctx).edit().putString(INPUT, in.toString()).apply();
         Log.i(TAG, "the phone moved: alerts booked for the new place");
         book(ctx, in);
@@ -157,7 +167,7 @@ final class AdhanPlan {
      * The phone's newest location, asked for afresh when the last one is old: by Wi-Fi and cell towers
      * first, then (a phone without them) by satellite, each for at most 15 seconds.
      */
-    private static void locate(Context ctx, Fix cb) {
+    private static void locate(Context ctx, long budget, Fix cb) {
         LocationManager lm = (LocationManager) ctx.getSystemService(Context.LOCATION_SERVICE);
         if (lm == null) { cb.got(null); return; }
         Location best = null;
@@ -167,32 +177,33 @@ final class AdhanPlan {
                 if (l != null && (best == null || l.getTime() > best.getTime())) best = l;
             }
         } catch (SecurityException e) { cb.got(null); return; }
-        final Location last = best;
-        if (last != null && System.currentTimeMillis() - last.getTime() < STALE) { cb.got(last); return; }
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) { cb.got(last); return; }
+        // An old position is not where the phone is now: none rather than the town it left.
+        if (best != null && System.currentTimeMillis() - best.getTime() < STALE) { cb.got(best); return; }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) { cb.got(null); return; }
         java.util.ArrayList<String> ways = new java.util.ArrayList<>();
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && lm.isProviderEnabled(LocationManager.FUSED_PROVIDER)) ways.add(LocationManager.FUSED_PROVIDER);
         else if (lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) ways.add(LocationManager.NETWORK_PROVIDER);
         if (lm.isProviderEnabled(LocationManager.GPS_PROVIDER)) ways.add(LocationManager.GPS_PROVIDER);
-        ask(ctx, lm, ways, 0, last, cb);
+        ask(ctx, lm, ways, 0, System.currentTimeMillis() + budget, cb);
     }
 
-    private static void ask(Context ctx, LocationManager lm, java.util.List<String> ways, int i, Location last, Fix cb) {
-        if (i >= ways.size()) { cb.got(last); return; }
+    private static void ask(Context ctx, LocationManager lm, java.util.List<String> ways, int i, long deadline, Fix cb) {
+        long left = deadline - System.currentTimeMillis();
+        if (i >= ways.size() || left < 1000) { cb.got(null); return; }
         Handler h = new Handler(Looper.getMainLooper());
         CancellationSignal stop = new CancellationSignal();
         final boolean[] answered = { false };
-        Runnable next = () -> { if (!answered[0]) { answered[0] = true; stop.cancel(); ask(ctx, lm, ways, i + 1, last, cb); } };
-        h.postDelayed(next, 15000);
+        Runnable next = () -> { if (!answered[0]) { answered[0] = true; stop.cancel(); ask(ctx, lm, ways, i + 1, deadline, cb); } };
+        h.postDelayed(next, Math.min(15000, left));
         try {
             lm.getCurrentLocation(ways.get(i), stop, ctx.getMainExecutor(), (loc) -> {
                 if (answered[0]) return;
                 answered[0] = true;
                 h.removeCallbacks(next);
-                if (loc != null) cb.got(loc); else ask(ctx, lm, ways, i + 1, last, cb);
+                if (loc != null) cb.got(loc); else ask(ctx, lm, ways, i + 1, deadline, cb);
             });
         } catch (Exception e) {
-            if (!answered[0]) { answered[0] = true; h.removeCallbacks(next); ask(ctx, lm, ways, i + 1, last, cb); }
+            if (!answered[0]) { answered[0] = true; h.removeCallbacks(next); ask(ctx, lm, ways, i + 1, deadline, cb); }
         }
     }
 

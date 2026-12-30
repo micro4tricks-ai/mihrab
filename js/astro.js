@@ -132,16 +132,14 @@
 
   // ---- this device's own place, when it follows the device ----
   // Kept apart from the place above, which is synced: a phone on a journey must not move the
-  // computer at home. { auto, lat, lon, tz, country, city, near, at, zone }. `auto` starts on when
-  // the place came from the device, or was never chosen, or is a city in the device's own time zone
-  // (someone who chose Makkah while living in London keeps Makkah). A city chosen by hand turns it off.
+  // computer at home. { auto, lat, lon, tz, country, city, near, at, zone, byZone }. `auto` starts on
+  // when the place came from the device or was never chosen; a city chosen by hand keeps it off (someone
+  // in Jeddah who chose Makkah keeps Makkah) until the switch is turned on.
   const HERE_KEY = 'noon-here';
   let H = null;
   try { H = JSON.parse(localStorage.getItem(HERE_KEY) || 'null'); } catch (_) {}
   if (!H || typeof H !== 'object') {
-    const c0 = countryOf(P.country), ct0 = c0.cities[P.city] || c0.cities[0];
-    const zone0 = P.custom ? P.custom.tz : (ct0[3] || c0.tz);
-    H = { auto: !hadSaved || !!(P.custom && P.custom.near) || zone0 === deviceTz() };
+    H = { auto: !hadSaved || !!(P.custom && P.custom.near) };
   }
   function saveHere() { try { localStorage.setItem(HERE_KEY, JSON.stringify(H)); } catch (_) {} }
   // Before 3.1 «Use my location» put the exact spot in the synced place. It moves to this device
@@ -541,7 +539,7 @@
     const far = Math.max(MOVE_KM, (Number(accuracy) || 0) / 1000);
     const moved = !hasFix() || km(H.lat, H.lon, lat, lon) >= far || H.tz !== tz || H.country !== b.c.id;
     if (moved) Object.assign(H, { lat, lon, tz, country: b.c.id, city: b.i, near: b.c.cities[b.i][0] });
-    Object.assign(H, { auto: true, at: Date.now(), zone });
+    Object.assign(H, { at: Date.now(), zone, byZone: false });
     saveHere();
     if (moved) placeMoved();
     return moved;
@@ -556,7 +554,7 @@
       const i = c.cities.findIndex((ct) => (ct[3] || c.tz) === zone);
       if (i < 0) continue;
       const ct = c.cities[i];
-      Object.assign(H, { lat: ct[1], lon: ct[2], tz: zone, country: c.id, city: i, near: ct[0], at: Date.now(), zone });
+      Object.assign(H, { lat: ct[1], lon: ct[2], tz: zone, country: c.id, city: i, near: ct[0], at: Date.now(), zone, byZone: true });
       saveHere();
       placeMoved();
       return true;
@@ -582,7 +580,7 @@
       P.country = best.c.id;
       P.city = best.i;
       P.custom = null;
-      Object.assign(H, { auto: true, lat, lon, tz, country: best.c.id, city: best.i, near: best.c.cities[best.i][0], at: Date.now(), zone: deviceTz() });
+      Object.assign(H, { auto: true, lat, lon, tz, country: best.c.id, city: best.i, near: best.c.cities[best.i][0], at: Date.now(), zone: deviceTz(), byZone: false });
       saveHere();
       msg.textContent = T('تم تحديد موقعك.');
       changed();
@@ -620,11 +618,25 @@
     if (!H.auto || following) return;
     following = true; lastTry = Date.now();
     try {
+      // The phone may have moved the place itself while the app was closed (AdhanPlan.java).
+      const Adhan = isApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.Adhan;
+      if (Adhan && Adhan.location) {
+        try {
+          const r = await Adhan.location(), q = r && r.place;
+          if (q && H.auto && q.at > (H.at || 0) && Number.isFinite(q.lat) && Number.isFinite(q.lon) && COUNTRIES.some((c) => c.id === q.country)) {
+            const b = nearest(q.lat, q.lon);
+            Object.assign(H, { lat: q.lat, lon: q.lon, tz: q.tz, country: q.country, city: b.i, near: b.c.cities[b.i][0], at: q.at, byZone: !!q.byZone });
+            saveHere();
+            placeMoved();
+          }
+        } catch (_) {}
+      }
       if (!(await mayAsk())) { byZone(); return; }
+      // A city chosen, or the switch turned off, while the device was still answering: the answer is dropped.
       await new Promise((resolve) => where((pos) => {
-        take(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
+        if (H.auto) take(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
         resolve();
-      }, () => { byZone(); resolve(); }, { enableHighAccuracy: false, timeout: 20000, maximumAge: 15 * 60000 }));
+      }, () => { byZone(); resolve(); }, { enableHighAccuracy: false, timeout: 20000, maximumAge: 5 * 60000 }));
     } finally { following = false; }
   }
   // On opening, on coming back to the app, at once when the device's time zone changes (a flight),

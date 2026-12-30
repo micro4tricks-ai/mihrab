@@ -28,7 +28,10 @@ function page({ store = {}, zone = 'Asia/Riyadh', perm = 'granted' } = {}) {
     localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } },
     navigator: {
       permissions: { query: async () => ({ state: perm }) },
-      geolocation: { getCurrentPosition: (ok, bad) => (env.fix ? ok({ coords: { latitude: env.fix[0], longitude: env.fix[1], accuracy: env.fix[2] || 30 } }) : bad({ code: 2 })) }
+      geolocation: { getCurrentPosition: (ok, bad) => {
+        const answer = () => (env.fix ? ok({ coords: { latitude: env.fix[0], longitude: env.fix[1], accuracy: env.fix[2] || 30 } }) : bad({ code: 2 }));
+        if (env.hold) env.release = answer; else answer();
+      } }
     }
   };
   ctx.window = ctx;
@@ -89,17 +92,36 @@ test('a city chosen by hand in another time zone is never overridden', async () 
   assert.equal(JSON.parse(p.store['noon-here'] || '{"auto":false}').auto, false);
 });
 
-test('a city in the device\'s own zone follows the device once the location may be read, never with a question', async () => {
-  const store = { 'noon-sweep-place': JSON.stringify({ country: 'SA', city: 2, method: '', asr: 1, custom: null }) };
-  const asked = page({ store: { ...store }, perm: 'prompt' });
+test('a city chosen by hand, even in the device\'s own zone, stays until following is turned on', async () => {
+  const store = { 'noon-sweep-place': JSON.stringify({ country: 'SA', city: 0, method: '', asr: 1, custom: null }) }; // Makkah
+  const kept = page({ store: { ...store } });
+  kept.fix = JEDDAH;
+  await kept.A._follow.follow();
+  assert.equal(kept.events, 0, 'someone in Jeddah who chose Makkah keeps Makkah');
+  assert.ok(kept.place().name.includes('مكة'));
+  // The switch turned on: the device is followed, without a question where the permission is not known.
+  const asked = page({ store: { ...store, 'noon-here': JSON.stringify({ auto: true }) }, perm: 'prompt' });
   asked.fix = JEDDAH;
   await asked.A._follow.follow();
   assert.equal(asked.events, 0, 'the permission was not given: nothing is asked, nothing moves');
-  const p = page({ store: { ...store } });
+  const p = page({ store: { ...store, 'noon-here': JSON.stringify({ auto: true }) } });
   p.fix = JEDDAH;
   await p.A._follow.follow();
   assert.equal(p.events, 1);
   assert.ok(p.place().name.includes('جدة'));
+});
+
+test('an answer that comes after a city was chosen by hand is dropped', async () => {
+  const p = page({ store: fromGps(...RIYADH) });
+  p.fix = JEDDAH;
+  p.hold = true; // the device takes its time
+  const going = p.A._follow.follow();
+  await new Promise((r) => setImmediate(r));
+  p.A._follow.here().auto = false; // the person picks a city meanwhile
+  p.release();
+  await going;
+  assert.equal(p.events, 0);
+  assert.equal(p.A._follow.here().auto, false);
 });
 
 test('the method chosen by hand is kept on a journey; otherwise the new country\'s method is used', async () => {

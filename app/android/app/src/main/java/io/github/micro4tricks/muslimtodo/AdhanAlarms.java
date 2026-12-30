@@ -28,12 +28,12 @@ final class AdhanAlarms {
 
     private AdhanAlarms() {}
 
-    static void save(Context ctx, String json) {
+    static synchronized void save(Context ctx, String json) {
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, json).apply();
     }
 
     /** Cancels what was booked before and books every item still ahead. */
-    static void bookAll(Context ctx) {
+    static synchronized void bookAll(Context ctx) {
         SharedPreferences p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
         if (am == null) return;

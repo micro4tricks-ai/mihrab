@@ -48,6 +48,10 @@ public class AdhanPlugin extends Plugin {
         d.put("fine", AdhanPlan.granted(ctx, Manifest.permission.ACCESS_FINE_LOCATION));
         d.put("coarse", AdhanPlan.granted(ctx, Manifest.permission.ACCESS_COARSE_LOCATION));
         d.put("background", AdhanPlan.backgroundLocation(ctx));
+        org.json.JSONObject place = AdhanPlan.place(ctx);
+        if (place != null && place.has("at")) {
+            try { d.put("place", JSObject.fromJSONObject(place)); } catch (Exception ignored) { }
+        }
         call.resolve(d);
     }
 
