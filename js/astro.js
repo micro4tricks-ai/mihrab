@@ -158,7 +158,17 @@
     }
     P.custom = null;
     saveHere();
-    try { localStorage.setItem(PLACE_KEY, JSON.stringify(P)); } catch (_) {}
+    try {
+      localStorage.setItem(PLACE_KEY, JSON.stringify(P));
+      // An edit like any other for js/sync.js (not watching yet): stamped now, so the cleaned place
+      // wins over the account's copy and replaces it there.
+      const META = 'noon-sweep-sync-meta', m = JSON.parse(localStorage.getItem(META) || 'null');
+      if (m && typeof m === 'object') { m.ts = m.ts || {}; m.ts[PLACE_KEY] = Date.now(); localStorage.setItem(META, JSON.stringify(m)); }
+      // And out of another account's data kept on this device (js/sync.js BACKUP_KEY).
+      const BK = 'noon-sweep-sync-backup', b = JSON.parse(localStorage.getItem(BK) || 'null');
+      const v = b && b.values && b.values[PLACE_KEY] ? JSON.parse(b.values[PLACE_KEY]) : null;
+      if (v && v.custom) { v.custom = null; b.values[PLACE_KEY] = JSON.stringify(v); localStorage.setItem(BK, JSON.stringify(b)); }
+    } catch (_) {}
   }
   const hasFix = () => !!H.auto && Number.isFinite(H.lat) && Number.isFinite(H.lon) && typeof H.tz === 'string' && H.tz !== '' && COUNTRIES.some((c) => c.id === H.country);
 
