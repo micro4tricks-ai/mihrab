@@ -38,9 +38,13 @@ final class AdhanAlarms {
         AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
         if (am == null) return;
         int old = Math.max(MAX, p.getInt(COUNT, 0));
+        // Both kinds: an alarm is found again only by its action, and a notice's is not the adhan's.
         for (int i = 0; i < old; i++) {
-            PendingIntent pi = intent(ctx, i, null, PendingIntent.FLAG_NO_CREATE);
-            if (pi != null) { am.cancel(pi); pi.cancel(); }
+            for (String action : new String[] { AdhanReceiver.ACTION_PLAY, AdhanReceiver.ACTION_NOTE }) {
+                PendingIntent pi = PendingIntent.getBroadcast(ctx, BASE + i, new Intent(ctx, AdhanReceiver.class).setAction(action),
+                    PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE);
+                if (pi != null) { am.cancel(pi); pi.cancel(); }
+            }
         }
         int n = 0;
         JSONArray items;
