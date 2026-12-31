@@ -78,7 +78,7 @@ It runs in any browser, installs as an app on phones, tablets and computers, wor
 
 | | |
 |---|---|
-| 📍 **Prayer times that follow you (3.1)** | Move to another town and the prayer times, the date and the adhan change by themselves. On Android this also works with the app closed: after a change of time zone, and inside the country if you allow location in the background. Your location stays on your device. |
+| 📍 **Prayer times that follow you (3.1)** | Move to another town and the prayer times, the date and the adhan change by themselves. On Android this also works with the app closed: after a change of time zone, and inside the country if you allow location in the background. Your location stays on your device, unless you use "Nearby mosques". |
 | 📚 **A bigger library, by scholar (3.0)** | 417 books, 246 of them by contemporary scholars. Browse them by scholar, read the six hadith books with their commentaries, follow a student's path, or search inside the books of one scholar or subject. |
 | 🔍 **Published fatwas (3.0)** | A search that shows each fatwa in the mufti's own words, with its source. The app writes no answers of its own, and your question is neither saved nor sent. |
 | 🐧 **Linux (December 2026)** | The computer program now comes for Linux too, beside Windows and macOS. |
@@ -131,7 +131,7 @@ It runs in any browser, installs as an app on phones, tablets and computers, wor
 |:-:|---|---|
 | 🕰️ | **Prayer clock** | Watch-face clock with the next prayer and a countdown, sunrise/sunset, moon phase, Hijri + Gregorian date. 32 countries and 12 calculation methods (Egyptian Survey, Umm al-Qura, Dubai…). Custom dial, frame and background. |
 | 📖 | **The Holy Quran** | The full Mushaf in the Uthmani script (Hafs, Tanzil text) with the Sahih International translation; verse-by-verse recitation from 9 reciters (including al-Husary's teaching recitation); a colour-coded tajweed Mushaf; a teaching mode (repeat each verse, pause to repeat after the reciter, slower speed) and a memorisation test; **9 tafsirs** (al-Muyassar, as-Sa‘di, Ibn Kathir, at-Tabari, al-Qurtubi, al-Baghawi, al-Wasit, al-Jalalayn, Ibn Kathir in English), shown under each verse if you like; word-by-word meanings with pronunciation; a completion plan; a daily wird; Juz ‘Amma for children; bookmarks, search, "continue reading", and light / sepia / night pages. Works offline once opened. |
-| 📻 | **Listen** | Downloads to listen offline. **177 Quran radio stations** (reciters, mixed and adhkar, tafsir and lessons, translations of the meanings) plus Quran Radio from Cairo; **241 reciters** in every riwayah (Hafs, Warsh, Qalun, ad-Duri…), whole surahs one after another; **audio tafsir** (at-Tabari's summary, by surah and verses); favourites, "continue listening" from the same minute, and a sleep timer. |
+| 📻 | **Listen** | Downloads to listen offline. **More than 170 Quran radio stations** (reciters, mixed and adhkar, tafsir and lessons, translations of the meanings) plus Quran Radio from Cairo; **more than 240 reciters** in every riwayah (Hafs, Warsh, Qalun, ad-Duri…), whole surahs one after another; **audio tafsir** (at-Tabari's summary, by surah and verses); favourites, "continue listening" from the same minute, and a sleep timer. |
 | 📺 | **Live TV** | Live from al-Masjid al-Haram and the Prophet's Mosque — the official broadcast of the Quran and Sunnah channels, in the app without ads. |
 | 📅 | **Hijri calendar and Sunnah reminders** | Umm al-Qura month view with a day shift for local moon sighting; reminders for Monday and Thursday fasts, the White Days, Arafah, Ashura, six of Shawwal, Ramadan and its last ten nights, and the ten days of Dhul-Hijjah, each with its hadith, reference and grading; no-fasting days marked; Friday and adhkar reminders. |
 | 📚 | **Library** | **417 full books** on twelve shelves, and by scholar: creed, tafsir, hadith and its commentaries, fiqh, seerah, Arabic and more. The six hadith books and al-Muwatta (Arabic with English and the gradings of al-Albani, Shu‘ayb al-Arna’ut, Ahmad Shakir and others; a "sahih and hasan only" filter), plus Sunan ad-Darimi, Musnad Ahmad (the Caliphs' part), an-Nawawi's Forty, the Forty Qudsi, Shah Waliullah's Forty, Riyad as-Salihin, Bulugh al-Maram, al-Adab al-Mufrad, ash-Shama’il and Mishkat al-Masabih. Search, hadith numbers, saved hadiths; chapters stay offline once read. |
@@ -150,7 +150,7 @@ It runs in any browser, installs as an app on phones, tablets and computers, wor
 | 🎧 | **Focus sounds** | 32 recordings (rain, nature, places, noise…) to mix, plus your own audio folder; fetched once and kept on the phone. |
 | ⚙️ | **Settings, fonts, dark mode** | One Settings screen; 9 Arabic and 5 English interface fonts; light, dark or following the device; four text sizes. |
 | 🌐 | **Six languages** | Arabic, English, Spanish, Indonesian, Turkish and Urdu, right to left and left to right. Direct English link: `/en/` or `?lang=en`. |
-| 🔄 | **Sync** | Email and password sign-in; tasks and settings sync across devices through Supabase. |
+| 🔄 | **Sync** | Email and password sign-in; your tasks, notes, habits, logs, bookmarks and settings sync across devices through Supabase. |
 
 ## Install
 
@@ -196,7 +196,7 @@ On Windows you can also double-click `تشغيل.bat`.
 
 ## Sync between devices (Supabase)
 
-The account (Settings → Account & sync) signs in with an email and password and syncs tasks and settings. To set it up on your own Supabase project:
+The account (Settings → Account & sync) signs in with an email and password and syncs what you keep in the app: tasks, notes, habits, logs, bookmarks and settings. To set it up on your own Supabase project:
 
 1. Create a free project on [supabase.com](https://supabase.com).
 2. **SQL Editor:** run `supabase/schema.sql`, then `supabase/khatma.sql` for the group khatma.
@@ -252,7 +252,7 @@ Bug reports and ideas are welcome: [open an issue](https://github.com/micro4tric
 
 ## Privacy
 
-Without sync, everything stays on your device, with one exception: when you use "Nearby mosques", the location you search around is sent to public servers that search OpenStreetMap data (Overpass). With sync, tasks and settings are stored in the project's Supabase database behind row-level security, so each account reads only its own data. **No ads, no analytics, no tracking.** Your audio folder is played from your device and never uploaded.
+Without sync, everything stays on your device, with one exception: when you use "Nearby mosques", the location you search around is sent to public servers that search OpenStreetMap data (Overpass). With sync, what you keep in the app (tasks, notes, stray thoughts, habits, reminders, review cards, the focus log, the prayer and fasting logs, adhkar counts, memorisation, reading progress, bookmarks, highlights, favourite books, saved hadiths, the amounts typed in the zakat calculator, and your settings with the chosen city) is stored in the project's Supabase database behind row-level security, so each account reads only its own data. The [privacy policy](https://micro4tricks-ai.github.io/mihrab/privacy.html) has the full list. **No ads, no analytics, no tracking.** Your audio folder is played from your device and never uploaded.
 
 ## Sources and credits
 
@@ -284,13 +284,13 @@ The code is released under the [MIT License](LICENSE). Texts, recordings, broadc
 
 ### الجديد
 
-- **مواقيت تتبع مكانك (٣٫١):** إذا انتقلت إلى مدينة أخرى تغيّرت مواقيت الصلاة والتاريخ والأذان وحدها. وعلى أندرويد يحدث ذلك والتطبيق مغلق أيضاً: عند تغيّر المنطقة الزمنية، وداخل البلد إذا سمحت للتطبيق بمعرفة موقعك طوال الوقت. ويبقى موقعك على جهازك.
+- **مواقيت تتبع مكانك (٣٫١):** إذا انتقلت إلى مدينة أخرى تغيّرت مواقيت الصلاة والتاريخ والأذان وحدها. وعلى أندرويد يحدث ذلك والتطبيق مغلق أيضاً: عند تغيّر المنطقة الزمنية، وداخل البلد إذا سمحت للتطبيق بمعرفة موقعك طوال الوقت. ويبقى موقعك على جهازك، إلا إذا استعملت «المساجد القريبة».
 - **مكتبة أكبر، مرتّبة بحسب العالِم (٣٫٠):** ٤١٧ كتاباً، منها ٢٤٦ كتاباً لعلماء معاصرين. تصفّحها بحسب العالِم، واقرأ الكتب الستة مع شروحها، واتبع منهجاً لطالب العلم، وابحث داخل كتب عالِم أو موضوع.
 - **الفتاوى (٣٫٠):** بحث في فتاوى منشورة تُعرض بنصّها ومفتيها ومصدرها. لا يكتب التطبيق جواباً من عنده، ولا يُحفظ سؤالك ولا يُرسل.
 - **برنامج لينكس (ديسمبر ٢٠٢٦):** صار برنامج الكمبيوتر متاحاً للينكس مع ويندوز والماك.
 - **شكل جديد (٢٫٢٣ و٢٫٢٤):** مرسوم حول المحراب، على الهاتف والكمبيوتر: أقواس، وسماء الساعة بشمسها وقمرها، وكتب لها أغلفة، وتقويم تحت قمر الليلة. وتختار ما يظهر أولاً وترتيب ما بعده.
 - **أسرع:** أول فتح للموقع نزل من ١٦٫٩ إلى ٤٫٩ ثانية في قياسنا، وقسم المصحف من ٢٫٦ إلى ٠٫٧.
-- **جلسات التركيز (٢٫٢٢):** تبدأ على المهمة بضغطة واحدة، وعلى أندرويد تظهر الجلسة في الإشعارات وتستمر أصواتها والشاشة مقفولة.
+- **جلسات التركيز (٢٫٢٢):** تبدأ على المهمة بضغطة واحدة، وعلى أندرويد تظهر الجلسة في الإشعارات وتستمر أصواتها والشاشة مقفلة.
 - **برنامج الكمبيوتر:** بجانب الساعة، فيصلك الأذان والتذكيرات والنافذة مغلقة، ويحمّل آلاف الكتب من المكتبة الشاملة للقراءة دون إنترنت، ويمنع الإعلانات أثناء المشاهدة على ويندوز.
 - **٤٨ مصحفاً تتقلّب صفحاته كالورق (٢٫١١ إلى ٢٫٢٠):** مصاحف مصوّرة ومترجمة بلغات كثيرة، بعلامات وملاحظات تتزامن.
 - **المصحف المعلّم (٢٫١٨):** على الشاشة العريضة يظهر التفسير بجانب كل صفحة، وتُضاء الآية المتلوّة.
@@ -307,7 +307,7 @@ The code is released under the [MIT License](LICENSE). Texts, recordings, broadc
 - **الأذان في وقته على كل الهواتف:** بطاقة تفحص توفير البطارية والإشعارات والمنبّهات الدقيقة والتشغيل التلقائي في شاومي وأوبو وفيفو وهواوي وغيرها، وتعديل كل صلاة بدقائق لتوافق مسجدك.
 - **الاستماع دون إنترنت:** نزّل السور من أي قارئ واسمعها بلا إنترنت.
 - **ويدجت وأيقونات مختصرة وAndroid Auto:** آية اليوم، والمسبحة، والإذاعات والتنزيلات في السيارة.
-- **التحديث من داخل التطبيق،** وحجم أصغر بكثير (من ٦٧ إلى ١٥ ميجا).
+- **التحديث من داخل التطبيق،** وحجم أصغر بكثير (من ٦٧ إلى ١٥ ميجابايت).
 - **الإصدار ٢٫٨:** تبويب «الأدوات» مستقل عن المكتبة، وإذاعات القرآن الكريم من ١٢ دولة أخرى، وستة أصوات أذان جديدة، وإيقاف الأذان بفعلك فقط (قلب الهاتف، زر الصوت، زر التشغيل، الضغط مرتين) لا بانطفاء الشاشة، ومواقيت الفجر والعشاء في البلاد الشمالية، ومراجعة ثانية شاملة.
 - **الأمان:** فحص كامل للتطبيق والموقع، وإغلاق ثغرة رابط الدخول المرسَل من شخص آخر (٢٫١٫١).
 
@@ -316,8 +316,8 @@ The code is released under the [MIT License](LICENSE). Texts, recordings, broadc
 <details>
 <summary><b>ما قبله: الإصدار ١٫٧</b></summary>
 
-- **إذاعات القرآن تعمل والشاشة مقفولة:** في تطبيق أندرويد صار الاستماع بمشغّل أندرويد أصلي، مع التحكم من الإشعارات وشاشة القفل، ويقف وقت المكالمات والأذان ويرجع بعدها. وإذاعة القرآن الكريم من **القاهرة** ومن **السعودية** تعملان الآن.
-- **البث المباشر بلا إعلانات:** قناة القرآن الكريم من المسجد الحرام وقناة السنة النبوية من المسجد النبوي، من البث الرسمي للهيئة بجودة حتى 1080p، ولو تعطّل يتحوّل وحده لمصدر آخر.
+- **إذاعات القرآن تعمل والشاشة مقفلة:** في تطبيق أندرويد صار الاستماع بمشغّل أندرويد أصلي، مع التحكم من الإشعارات وشاشة القفل، ويقف وقت المكالمات والأذان ويرجع بعدها. وإذاعة القرآن الكريم من **القاهرة** ومن **السعودية** تعملان الآن.
+- **البث المباشر بلا إعلانات:** قناة القرآن الكريم من المسجد الحرام وقناة السنة النبوية من المسجد النبوي، من البث الرسمي للهيئة بجودة حتى 1080p، وإذا تعطّل انتقل تلقائياً إلى مصدر آخر.
 - **صفحة إعدادات مثل تطبيقات أندرويد:** اللغة، والموقع والمواقيت، والأذان والتنبيهات، والألوان، والخطوط، والحساب، وحول التطبيق.
 - **الخطوط:** ٩ خطوط عربية (بلكس، القاهرة، تجوال، المراعي، نوتو كوفي، نوتو نسخ، ريدكس، المسيري، أميري) و٥ إنجليزية، مع معاينة حيّة، وتعمل دون إنترنت.
 - **كتب جديدة:** سنن الدارمي، ومسند الإمام أحمد (مسانيد الخلفاء الراشدين)، والأربعون لولي الله الدهلوي — ١٧ كتاباً في المكتبة.
@@ -328,7 +328,7 @@ The code is released under the [MIT License](LICENSE). Texts, recordings, broadc
 ### الأقسام
 
 - **المصحف الشريف:** الرسم العثماني، و٩ تفاسير معتمدة تظهر تحت كل آية إن شئت، والتلاوة آية بآية لـ٩ قرّاء، ومصحف التجويد الملوّن، والمصحف المعلّم، واختبار الحفظ، ومعاني الكلمات، وخطة الختمة والورد اليومي.
-- **استماع:** ١٧٧ إذاعة، و٢٤١ قارئاً بكل الروايات، والتفسير الصوتي، والبث المباشر من الحرمين، والمفضلة، ومؤقت النوم.
+- **استماع:** أكثر من ١٧٠ إذاعة، وأكثر من ٢٤٠ قارئاً بكل الروايات، والتفسير الصوتي، والبث المباشر من الحرمين، والمفضلة، ومؤقت النوم.
 - **المكتبة:** ٤١٧ كتاباً كاملاً في اثني عشر قسماً، وبحسب العالِم أيضاً، ومعها الكتب الستة والموطأ بأحكام الألباني والأرناؤوط وغيرهما، ورياض الصالحين، وبلوغ المرام، والأدب المفرد، والشمائل، والمشكاة، والأربعينات، والدارمي، ومسند أحمد؛ وصفة صلاة النبي ﷺ على ترتيب كتاب الألباني بأدلتها.
 - **التقويم الهجري وتنبيهات السنن:** صيام الاثنين والخميس والأيام البيض وعرفة وعاشوراء والست من شوال، ورمضان والعشر، بالدليل والتخريج.
 - **صلواتي ورمضان والأدوات:** سجل الصلوات والسنن والقضاء، والإمساكية، وقسم «الأدوات» (في «المزيد» على الهاتف): حاسبة الزكاة، ودليل الحج والعمرة، والأسماء الحسنى، والاستخارة، والمساجد القريبة، ومحوّل التاريخ؛ والقبلة.
