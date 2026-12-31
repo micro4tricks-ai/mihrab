@@ -33,7 +33,7 @@
     <td align="center"><img src="docs/screens/home.png" width="190" alt="Home on a phone: the next prayer in the arch, the five prayers and today's reading"><br><sub>My day · يومي</sub></td>
     <td align="center"><img src="docs/screens/quran.png" width="190" alt="The Mushaf filling the screen"><br><sub>The Mushaf · المصحف</sub></td>
     <td align="center"><img src="docs/screens/listen.png" width="190" alt="Quran radio from Saudi Arabia and Cairo, and more stations"><br><sub>Listen · استماع</sub></td>
-    <td align="center"><img src="docs/screens/library.png" width="190" alt="The library: eleven shelves"><br><sub>Library · المكتبة</sub></td>
+    <td align="center"><img src="docs/screens/library.png" width="190" alt="The library: twelve shelves"><br><sub>Library · المكتبة</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/screens/adhkar.png" width="190" alt="Adhkar and duas"><br><sub>Adhkar · الأذكار</sub></td>
@@ -70,7 +70,7 @@
 
 ## About
 
-A calm daily companion built around the five prayers, made as an ongoing charity (*sadaqa jariya*): **free, with no ads and no tracking**. Its home is a view from a mihrab, with the sky of the hour; you choose what stands in front: the next prayer, the clock or the Mushaf. Around it: the full Mushaf with nine tafsirs, a library of 171 books (the six hadith books among them), Quran radio and live TV from the Two Holy Mosques, adhkar, a Hijri calendar with Sunnah fasting reminders, and a day of tasks, habits and focus sessions.
+A calm daily companion built around the five prayers, made as an ongoing charity (*sadaqa jariya*): **free, with no ads and no tracking**. Its home is a view from a mihrab, with the sky of the hour; you choose what stands in front: the next prayer, the clock or the Mushaf. Around it: the full Mushaf with nine tafsirs, a library of 417 books (the six hadith books among them), Quran radio and live TV from the Two Holy Mosques, adhkar, a Hijri calendar with Sunnah fasting reminders, and a day of tasks, habits and focus sessions.
 
 It runs in any browser, installs as an app on phones, tablets and computers, works offline after the first visit, and can sync between your devices. It opens in your device's language: Arabic, English, Spanish, Indonesian, Turkish or Urdu.
 
@@ -78,6 +78,9 @@ It runs in any browser, installs as an app on phones, tablets and computers, wor
 
 | | |
 |---|---|
+| 📍 **Prayer times that follow you (3.1)** | Move to another town and the prayer times, the date and the adhan change by themselves. On the phone this also works with the app closed: after a change of time zone, and inside the country if you allow location in the background. Your location stays on your device. |
+| 📚 **A bigger library, by scholar (3.0)** | 417 books, 246 of them by contemporary scholars. Browse them by scholar, read the six hadith books with their commentaries, follow a student's path, or search inside the books of one scholar or subject. |
+| 🔍 **Published fatwas (3.0)** | A search that shows each fatwa in the mufti's own words, with its source. The app writes no answers of its own, and your question is neither saved nor sent. |
 | 🐧 **Linux (December 2026)** | The computer program now comes for Linux too, beside Windows and macOS. |
 | 🕌 **A new look (2.23 and 2.24)** | Drawn around the mihrab, on phones and on computers: arches, the sky of the hour with its sun and moon, books with covers, a calendar under tonight's moon. You choose what comes first on the home and the order of the rest. |
 | ⚡ **Faster** | The site's first opening went from 16.9 to 4.9 seconds in our tests, and the Quran section from 2.6 to 0.7. |
@@ -131,7 +134,7 @@ It runs in any browser, installs as an app on phones, tablets and computers, wor
 | 📻 | **Listen** | Downloads to listen offline. **177 Quran radio stations** (reciters, mixed and adhkar, tafsir and lessons, translations of the meanings) plus Quran Radio from Cairo; **241 reciters** in every riwayah (Hafs, Warsh, Qalun, ad-Duri…), whole surahs one after another; **audio tafsir** (at-Tabari's summary, by surah and verses); favourites, "continue listening" from the same minute, and a sleep timer. |
 | 📺 | **Live TV** | Live from al-Masjid al-Haram and the Prophet's Mosque — the official broadcast of the Quran and Sunnah channels, in the app without ads. |
 | 📅 | **Hijri calendar and Sunnah reminders** | Umm al-Qura month view with a day shift for local moon sighting; reminders for Monday and Thursday fasts, the White Days, Arafah, Ashura, six of Shawwal, Ramadan and its last ten nights, and the ten days of Dhul-Hijjah, each with its hadith, reference and grading; no-fasting days marked; Friday and adhkar reminders. |
-| 📚 | **Library** | **171 full books** on eleven shelves: creed, tafsir, hadith and its commentaries, fiqh, seerah, Arabic and more. The six hadith books and al-Muwatta (Arabic with English and the gradings of al-Albani, Shu‘ayb al-Arna’ut, Ahmad Shakir and others; a "sahih and hasan only" filter), plus Sunan ad-Darimi, Musnad Ahmad (the Caliphs' part), an-Nawawi's Forty, the Forty Qudsi, Shah Waliullah's Forty, Riyad as-Salihin, Bulugh al-Maram, al-Adab al-Mufrad, ash-Shama’il and Mishkat al-Masabih. Search, hadith numbers, saved hadiths; chapters stay offline once read. |
+| 📚 | **Library** | **417 full books** on twelve shelves, and by scholar: creed, tafsir, hadith and its commentaries, fiqh, seerah, Arabic and more. The six hadith books and al-Muwatta (Arabic with English and the gradings of al-Albani, Shu‘ayb al-Arna’ut, Ahmad Shakir and others; a "sahih and hasan only" filter), plus Sunan ad-Darimi, Musnad Ahmad (the Caliphs' part), an-Nawawi's Forty, the Forty Qudsi, Shah Waliullah's Forty, Riyad as-Salihin, Bulugh al-Maram, al-Adab al-Mufrad, ash-Shama’il and Mishkat al-Masabih. Search, hadith numbers, saved hadiths; chapters stay offline once read. |
 | 🕌 | **The Prophet's prayer ﷺ** | The prayer from the takbir to the taslim in the order of al-Albani's *Sifat Salat an-Nabi*, each step with its authentic hadith (the book itself is linked on al-Maktaba al-Shamela, not copied). |
 | 🕋 | **My prayers** | Log each prayer (in congregation, on time, late, missed), the sunnah rak‘ahs, witr, duha and qiyam; a week at a glance and a count of prayers to make up. |
 | 🌙 | **Ramadan** | Imsak and iftar countdowns, the iftar and Laylat al-Qadr supplications, a fasting tracker, a shareable imsakiya and a suhoor reminder. |
@@ -281,6 +284,9 @@ The code is released under the [MIT License](LICENSE). Texts, recordings, broadc
 
 ### الجديد
 
+- **مواقيت تتبع مكانك (٣٫١):** إذا انتقلت إلى مدينة أخرى تغيّرت مواقيت الصلاة والتاريخ والأذان وحدها. وعلى الهاتف يحدث ذلك والتطبيق مغلق أيضاً: عند تغيّر المنطقة الزمنية، وداخل البلد إذا سمحت بالموقع في الخلفية. ويبقى موقعك على جهازك.
+- **مكتبة أكبر، بحسب العالِم (٣٫٠):** ٤١٧ كتاباً، منها ٢٤٦ كتاباً لعلماء معاصرين. تصفّحها بحسب العالِم، واقرأ الكتب الستة مع شروحها، واتبع منهجاً لطالب العلم، وابحث داخل كتب عالِم أو موضوع.
+- **الفتاوى (٣٫٠):** بحث في فتاوى منشورة تُعرض بنصّها ومفتيها ومصدرها. لا يكتب التطبيق جواباً من عنده، ولا يُحفظ سؤالك ولا يُرسل.
 - **برنامج لينكس (ديسمبر ٢٠٢٦):** صار برنامج الكمبيوتر متاحاً للينكس مع ويندوز والماك.
 - **شكل جديد (٢٫٢٣ و٢٫٢٤):** مرسوم حول المحراب، على الهاتف والكمبيوتر: أقواس، وسماء الساعة بشمسها وقمرها، وكتب لها أغلفة، وتقويم تحت قمر الليلة. وتختار ما يظهر أولاً وترتيب ما بعده.
 - **أسرع:** أول فتح للموقع نزل من ١٦٫٩ إلى ٤٫٩ ثانية في قياسنا، وقسم المصحف من ٢٫٦ إلى ٠٫٧.
@@ -323,7 +329,7 @@ The code is released under the [MIT License](LICENSE). Texts, recordings, broadc
 
 - **المصحف الشريف:** الرسم العثماني، و٩ تفاسير معتمدة تظهر تحت كل آية إن شئت، والتلاوة آية بآية لـ٩ قرّاء، ومصحف التجويد الملوّن، والمصحف المعلّم، واختبار الحفظ، ومعاني الكلمات، وخطة الختمة والورد اليومي.
 - **استماع:** ١٧٧ إذاعة، و٢٤١ قارئاً بكل الروايات، والتفسير الصوتي، والبث المباشر من الحرمين، والمفضلة، ومؤقت النوم.
-- **المكتبة:** ١٧١ كتاباً كاملاً في أحد عشر قسماً، منها الكتب الستة والموطأ بأحكام الألباني والأرناؤوط وغيرهما، ورياض الصالحين، وبلوغ المرام، والأدب المفرد، والشمائل، والمشكاة، والأربعينات، والدارمي، ومسند أحمد؛ وصفة صلاة النبي ﷺ على ترتيب كتاب الألباني بأدلتها.
+- **المكتبة:** ٤١٧ كتاباً كاملاً في اثني عشر قسماً، وبحسب العالِم أيضاً، منها الكتب الستة والموطأ بأحكام الألباني والأرناؤوط وغيرهما، ورياض الصالحين، وبلوغ المرام، والأدب المفرد، والشمائل، والمشكاة، والأربعينات، والدارمي، ومسند أحمد؛ وصفة صلاة النبي ﷺ على ترتيب كتاب الألباني بأدلتها.
 - **التقويم الهجري وتنبيهات السنن:** صيام الاثنين والخميس والأيام البيض وعرفة وعاشوراء والست من شوال، ورمضان والعشر، بالدليل والتخريج.
 - **صلواتي ورمضان والأدوات:** سجل الصلوات والسنن والقضاء، والإمساكية، وقسم «الأدوات» (في «المزيد» على الهاتف): حاسبة الزكاة، ودليل الحج والعمرة، والأسماء الحسنى، والاستخارة، والمساجد القريبة، ومحوّل التاريخ؛ والقبلة.
 - **الأذكار والأدعية:** الصباح والمساء وبعد الصلاة وغيرها، مع العدّاد والتلاوة الصوتية والمسبحة.
