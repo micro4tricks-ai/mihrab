@@ -33,7 +33,7 @@
     <td align="center"><img src="docs/screens/home.png" width="190" alt="Home on a phone: the next prayer in the arch, the five prayers and today's reading"><br><sub>My day · يومي</sub></td>
     <td align="center"><img src="docs/screens/quran.png" width="190" alt="The Mushaf filling the screen"><br><sub>The Mushaf · المصحف</sub></td>
     <td align="center"><img src="docs/screens/listen.png" width="190" alt="Quran radio from Saudi Arabia and Cairo, and more stations"><br><sub>Listen · استماع</sub></td>
-    <td align="center"><img src="docs/screens/library.png" width="190" alt="The library: twelve shelves"><br><sub>Library · المكتبة</sub></td>
+    <td align="center"><img src="docs/screens/library.png" width="190" alt="The library: 417 books by scholar, the six hadith books, a student's path, and search inside the texts"><br><sub>Library · المكتبة</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/screens/adhkar.png" width="190" alt="Adhkar and duas"><br><sub>Adhkar · الأذكار</sub></td>
@@ -205,7 +205,7 @@ The account (Settings → Account & sync) signs in with an email and password an
 
 ## Releases and quality checks
 
-1. Push a version tag: `git tag v2.1.2 && git push origin v2.1.2`.
+1. Push a version tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
 2. GitHub Actions builds a signed APK, installs the debug build on an **Android emulator** and goes through the app like a person would: every tab, the Mushaf, the library, both Quran radios on the native player, live TV, every Settings page, a font change, the back key, the adhan, the widget, and a renderer crash it must recover from. It measures memory and freezes, and **the release is published only if nothing is wrong**.
 3. The site is redeployed with the new APK next to it and `version.json`, which the app reads to offer the update.
 4. A `desktop-v*` tag builds the computer program for the three systems ([`desktop.yml`](.github/workflows/desktop.yml)); on Windows and Linux it is opened and checked before the release.
