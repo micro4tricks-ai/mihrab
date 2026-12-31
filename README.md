@@ -70,7 +70,7 @@
 
 ## About
 
-A calm daily companion built around the five prayers, made as an ongoing charity (*sadaqa jariya*): **free, with no ads and no tracking**. Its home is a view from a mihrab, with the sky of the hour; you choose what stands in front: the next prayer, the clock or the Mushaf. Around it: the full Mushaf with nine tafsirs, a library of 417 books (the six hadith books among them), Quran radio and live TV from the Two Holy Mosques, adhkar, a Hijri calendar with Sunnah fasting reminders, and a day of tasks, habits and focus sessions.
+A calm daily companion built around the five prayers, made as an ongoing charity (*sadaqa jariya*): **free, with no ads and no tracking**. Its home is a view from a mihrab, with the sky of the hour; you choose what stands in front: the next prayer, the clock or the Mushaf. Around it: the full Mushaf with nine tafsirs, a library of 417 books plus the six hadith books, Quran radio and live TV from the Two Holy Mosques, adhkar, a Hijri calendar with Sunnah fasting reminders, and a day of tasks, habits and focus sessions.
 
 It runs in any browser, installs as an app on phones, tablets and computers, works offline after the first visit, and can sync between your devices. It opens in your device's language: Arabic, English, Spanish, Indonesian, Turkish or Urdu.
 
@@ -78,7 +78,7 @@ It runs in any browser, installs as an app on phones, tablets and computers, wor
 
 | | |
 |---|---|
-| 📍 **Prayer times that follow you (3.1)** | Move to another town and the prayer times, the date and the adhan change by themselves. On the phone this also works with the app closed: after a change of time zone, and inside the country if you allow location in the background. Your location stays on your device. |
+| 📍 **Prayer times that follow you (3.1)** | Move to another town and the prayer times, the date and the adhan change by themselves. On Android this also works with the app closed: after a change of time zone, and inside the country if you allow location in the background. Your location stays on your device. |
 | 📚 **A bigger library, by scholar (3.0)** | 417 books, 246 of them by contemporary scholars. Browse them by scholar, read the six hadith books with their commentaries, follow a student's path, or search inside the books of one scholar or subject. |
 | 🔍 **Published fatwas (3.0)** | A search that shows each fatwa in the mufti's own words, with its source. The app writes no answers of its own, and your question is neither saved nor sent. |
 | 🐧 **Linux (December 2026)** | The computer program now comes for Linux too, beside Windows and macOS. |
@@ -237,7 +237,7 @@ The signing key lives in the repository secrets, and its original copy is kept o
 | `js/tasks.js`, `js/notes.js`, `js/cards.js`, `js/habits.js`, `js/focus-*.js`, `js/report.js`, `js/sounds.js` | Tasks, notes, review cards, habits, focus, report, sounds |
 | `js/tools.js`, `js/qibla.js`, `js/remind-card.js` | Tools, Qibla, reminder cards |
 | `js/sync*.js`, `js/config.js`, `supabase/schema.sql` | Sync |
-| `app/` | The Android app (Capacitor); Java in `app/android/app/src/main/java/…/muslimtodo/` (`PlayerService`, `PlayerPlugin`, `DevicePlugin`, `Adhan*`, `*Widget`, `MainActivity`) |
+| `app/` | The Android app (Capacitor); Java in `app/android/app/src/main/java/` (`PlayerService`, `PlayerPlugin`, `DevicePlugin`, `Adhan*`, `*Widget`, `MainActivity`) |
 | `desktop/` | The computer program (Tauri); `appimage-clean.sh` prepares the Linux AppImage |
 | `app/scripts/smoke.mjs` | The emulator test |
 | `tools/build_*.py` | Build the Quran, adhkar, hadith, salah, extras and font data from their sources |
@@ -252,7 +252,7 @@ Bug reports and ideas are welcome: [open an issue](https://github.com/micro4tric
 
 ## Privacy
 
-Without sync, everything stays on your device. With sync, tasks and settings are stored in the project's Supabase database behind row-level security, so each account reads only its own data. **No ads, no analytics, no tracking.** Your audio folder is played from your device and never uploaded.
+Without sync, everything stays on your device, with one exception: when you use "Nearby mosques", the location you search around is sent to public servers that search OpenStreetMap data (Overpass). With sync, tasks and settings are stored in the project's Supabase database behind row-level security, so each account reads only its own data. **No ads, no analytics, no tracking.** Your audio folder is played from your device and never uploaded.
 
 ## Sources and credits
 
@@ -261,7 +261,7 @@ The app shows the same list, with each licence and link, in **Settings › About
 - **Quran text:** [Tanzil](https://tanzil.net) (Tanzil Quran Text, Copyright (C) 2007-2021 Tanzil Project, [CC BY 3.0](https://tanzil.net/docs/text_license), unchanged), fetched through [alquran.cloud](https://alquran.cloud). **Translations of the meanings:** the [Tanzil translations](https://tanzil.net/trans/) (non-commercial use; each belongs to its translator, named in the app).
 - **Recitations:** [Islamic Network](https://alquran.cloud/credits) and [EveryAyah](https://everyayah.com), including al-Husary's teaching Mushaf; each belongs to its reciter. **Word by word:** [Quran.com](https://quran.com) ([Quran Foundation](https://api-docs.quran.foundation/legal/developer-terms)).
 - **Tafsirs:** al-Muyassar (King Fahd Complex), al-Qurtubi and al-Jalalayn through alquran.cloud; as-Sa'di, Ibn Kathir, at-Tabari, al-Baghawi, al-Wasit and al-Mukhtasar from [spa5k/tafsir_api](https://github.com/spa5k/tafsir_api). **Scanned Mushafs and translations:** the publications of the [King Fahd Complex for the Printing of the Holy Quran](https://qurancomplex.gov.sa).
-- **Hadith:** [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api) (Unlicense) and [AhmedBaset/hadith-json](https://github.com/AhmedBaset/hadith-json); English translations as on [sunnah.com](https://sunnah.com). **Books:** [al-Maktaba al-Shamela](https://shamela.ws) (authors who died before 1350 AH, the author's text only).
+- **Hadith:** [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api) (Unlicense) and [AhmedBaset/hadith-json](https://github.com/AhmedBaset/hadith-json); English translations as on [sunnah.com](https://sunnah.com). **Books:** [al-Maktaba al-Shamela](https://shamela.ws): the books of the early scholars, and books by contemporary scholars, among them as-Sa'di, al-Albani, Ibn Baz, Ibn Uthaymin and al-Fawzan (the author's text only, without the editors' notes and introductions).
 - **Adhkar:** [Hisn al-Muslim](https://www.hisnmuslim.com) by Sa'id ibn Ali ibn Wahf al-Qahtani, with its audio; translations of the adhkar hadiths from [HadeethEnc](https://hadeethenc.com). **Names of Allah:** [AlAdhan](https://aladhan.com).
 - **Radio, recitations and audio tafsir:** [MP3Quran.net](https://www.mp3quran.net); the national Quran radio stations from their own servers. **Live TV:** the Quran and Sunnah channels of the Saudi Broadcasting Authority ([Aloula](https://aloula.sba.sa) and their official YouTube channels), Qatar TV's Holy Quran channel.
 - **Adhan recordings:** Wikimedia Commons, Freesound and the Internet Archive, one by one in [`sounds/adhan/CREDITS.md`](sounds/adhan/CREDITS.md). Four need a credit: "Call to prayer from the Prophet's Mosque" by ejaz215 and "Eid al-Fitr Fajr azan at Malmö Mosque" by Islamic Center Malmö ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)); "The Adhan – Muslim Call to Prayer – Aaqib Azeez" by Atcovi and "Adhan in Shalqar mosque" by Esetok ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), the adapted copies under the same licence). All were trimmed, levelled and re-encoded.
@@ -284,8 +284,8 @@ The code is released under the [MIT License](LICENSE). Texts, recordings, broadc
 
 ### الجديد
 
-- **مواقيت تتبع مكانك (٣٫١):** إذا انتقلت إلى مدينة أخرى تغيّرت مواقيت الصلاة والتاريخ والأذان وحدها. وعلى الهاتف يحدث ذلك والتطبيق مغلق أيضاً: عند تغيّر المنطقة الزمنية، وداخل البلد إذا سمحت بالموقع في الخلفية. ويبقى موقعك على جهازك.
-- **مكتبة أكبر، بحسب العالِم (٣٫٠):** ٤١٧ كتاباً، منها ٢٤٦ كتاباً لعلماء معاصرين. تصفّحها بحسب العالِم، واقرأ الكتب الستة مع شروحها، واتبع منهجاً لطالب العلم، وابحث داخل كتب عالِم أو موضوع.
+- **مواقيت تتبع مكانك (٣٫١):** إذا انتقلت إلى مدينة أخرى تغيّرت مواقيت الصلاة والتاريخ والأذان وحدها. وعلى أندرويد يحدث ذلك والتطبيق مغلق أيضاً: عند تغيّر المنطقة الزمنية، وداخل البلد إذا سمحت للتطبيق بمعرفة موقعك طوال الوقت. ويبقى موقعك على جهازك.
+- **مكتبة أكبر، مرتّبة بحسب العالِم (٣٫٠):** ٤١٧ كتاباً، منها ٢٤٦ كتاباً لعلماء معاصرين. تصفّحها بحسب العالِم، واقرأ الكتب الستة مع شروحها، واتبع منهجاً لطالب العلم، وابحث داخل كتب عالِم أو موضوع.
 - **الفتاوى (٣٫٠):** بحث في فتاوى منشورة تُعرض بنصّها ومفتيها ومصدرها. لا يكتب التطبيق جواباً من عنده، ولا يُحفظ سؤالك ولا يُرسل.
 - **برنامج لينكس (ديسمبر ٢٠٢٦):** صار برنامج الكمبيوتر متاحاً للينكس مع ويندوز والماك.
 - **شكل جديد (٢٫٢٣ و٢٫٢٤):** مرسوم حول المحراب، على الهاتف والكمبيوتر: أقواس، وسماء الساعة بشمسها وقمرها، وكتب لها أغلفة، وتقويم تحت قمر الليلة. وتختار ما يظهر أولاً وترتيب ما بعده.
@@ -329,7 +329,7 @@ The code is released under the [MIT License](LICENSE). Texts, recordings, broadc
 
 - **المصحف الشريف:** الرسم العثماني، و٩ تفاسير معتمدة تظهر تحت كل آية إن شئت، والتلاوة آية بآية لـ٩ قرّاء، ومصحف التجويد الملوّن، والمصحف المعلّم، واختبار الحفظ، ومعاني الكلمات، وخطة الختمة والورد اليومي.
 - **استماع:** ١٧٧ إذاعة، و٢٤١ قارئاً بكل الروايات، والتفسير الصوتي، والبث المباشر من الحرمين، والمفضلة، ومؤقت النوم.
-- **المكتبة:** ٤١٧ كتاباً كاملاً في اثني عشر قسماً، وبحسب العالِم أيضاً، منها الكتب الستة والموطأ بأحكام الألباني والأرناؤوط وغيرهما، ورياض الصالحين، وبلوغ المرام، والأدب المفرد، والشمائل، والمشكاة، والأربعينات، والدارمي، ومسند أحمد؛ وصفة صلاة النبي ﷺ على ترتيب كتاب الألباني بأدلتها.
+- **المكتبة:** ٤١٧ كتاباً كاملاً في اثني عشر قسماً، وبحسب العالِم أيضاً، ومعها الكتب الستة والموطأ بأحكام الألباني والأرناؤوط وغيرهما، ورياض الصالحين، وبلوغ المرام، والأدب المفرد، والشمائل، والمشكاة، والأربعينات، والدارمي، ومسند أحمد؛ وصفة صلاة النبي ﷺ على ترتيب كتاب الألباني بأدلتها.
 - **التقويم الهجري وتنبيهات السنن:** صيام الاثنين والخميس والأيام البيض وعرفة وعاشوراء والست من شوال، ورمضان والعشر، بالدليل والتخريج.
 - **صلواتي ورمضان والأدوات:** سجل الصلوات والسنن والقضاء، والإمساكية، وقسم «الأدوات» (في «المزيد» على الهاتف): حاسبة الزكاة، ودليل الحج والعمرة، والأسماء الحسنى، والاستخارة، والمساجد القريبة، ومحوّل التاريخ؛ والقبلة.
 - **الأذكار والأدعية:** الصباح والمساء وبعد الصلاة وغيرها، مع العدّاد والتلاوة الصوتية والمسبحة.
