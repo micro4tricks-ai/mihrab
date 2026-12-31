@@ -2,7 +2,7 @@ A free Muslim companion for your day, made as sadaqa jariya. No ads, no tracking
 
 <b>Prayer</b>
 • Prayer times for 32 countries and 12 calculation methods, on a watch-style clock
-• Adhan notifications (four recordings, a separate Fajr adhan) and an iqamah reminder
+• Adhan notifications (twenty recordings, a separate choice for Fajr) and an iqamah reminder
 • My prayers: log each prayer, the twelve sunnah rak'ahs, witr and duha, and prayers to make up
 • Qibla compass and nearby mosques
 • Home-screen widget with a countdown to the next prayer
@@ -24,4 +24,4 @@ A free Muslim companion for your day, made as sadaqa jariya. No ads, no tracking
 
 <b>Your day</b>
 • Tasks arranged around the prayers, a focus timer, habits, notes, review cards and reports
-• Zakat calculator, date converter, backup file, dark mode, Arabic and English
+• Zakat calculator, date converter, backup file, dark mode, and six languages: Arabic, English, Spanish, Indonesian, Turkish and Urdu

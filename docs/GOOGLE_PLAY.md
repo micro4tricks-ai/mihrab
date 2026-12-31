@@ -40,6 +40,7 @@ Same key on Play and on the website means people can move between the two withou
 | Data safety | see below |
 | Foreground service | Media playback — "Plays the adhan at prayer time and Quran radio/recitations the user starts, with the screen off." Video: start a radio, lock the phone, show the notification controls |
 | Exact alarm | Uses `SCHEDULE_EXACT_ALARM` (granted by the user from Settings › Adhan); no declaration form is needed for it |
+| Location with the app closed | The Play build asks for `ACCESS_BACKGROUND_LOCATION`, only when the user turns on "the location with the app closed", so Google wants a declaration: "Prayer times and the adhan follow the phone on a journey, also when the app is not opened. Read on the phone, sent to no one." Video: Settings › Location and prayer times, turn the option on, show the explanation and Android's own permission screen |
 
 ### Data safety
 
@@ -51,11 +52,17 @@ Same key on Play and on the website means people can move between the two withou
 | Data type | Collected | Optional? | Purpose |
 |---|---|---|---|
 | Personal info → Email address | Yes | Optional (sign-in only) | Account management |
-| Personal info → Name | Yes | Optional (display name in a group khatma) | App functionality |
-| App activity → Other user-generated content (tasks, settings) | Yes | Optional (sync) | App functionality |
-| Location → Approximate location | **Yes, but not stored** — only when the user uses "Nearby mosques", sent to OpenStreetMap to search; mark "processed ephemerally" | Optional | App functionality |
+| Personal info → Name | Yes | Optional (display name in a group khatma or challenge) | App functionality |
+| App activity → Other user-generated content (tasks, notes, habits, reminders, review cards, focus log, prayer and fasting logs, memorisation, bookmarks, highlights, settings) | Yes | Optional (sync) | App functionality |
+| Financial info → Other financial info (the amounts typed in the zakat calculator) | Yes | Optional (sync) | App functionality |
+| Location → Precise location | **Yes, but not stored** — only when the user uses "Nearby mosques", sent to public servers that search OpenStreetMap data; mark "processed ephemerally" | Optional | App functionality |
 
-Everything else (financial, health, messages, photos, contacts, identifiers, analytics, crash logs): **No**.
+Everything else (health, messages, photos, contacts, identifiers, analytics, crash logs): **No**.
+
+To decide before sending the form: Google's list also has "Personal info → Political or religious beliefs".
+The prayer and fasting logs that sync stores may belong there too.
+
+If what sync stores changes (`SETTINGS_KEYS` in `js/sync.js`), change this table and `privacy.html` with it.
 
 ## 4. Store listing
 

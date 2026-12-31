@@ -9,7 +9,7 @@ allows 5 such tests a day, more than enough.
 ## الإعداد مرة واحدة (بالعربي)
 
 1. افتح [console.firebase.google.com](https://console.firebase.google.com) وادخل بحساب Google، ثم **إنشاء مشروع**
-   (أي اسم، مثلاً `muslim-todo-list`؛ التحليلات غير مطلوبة). يبقى على الخطة المجانية Spark.
+   (أي اسم، مثلاً `mihrab`؛ التحليلات غير مطلوبة). يبقى على الخطة المجانية Spark.
 2. من القائمة الجانبية افتح **Test Lab** مرة واحدة (هذا يفعّل الخدمة للمشروع).
 3. افتح [console.cloud.google.com/iam-admin/serviceaccounts](https://console.cloud.google.com/iam-admin/serviceaccounts)
    واختر المشروع نفسه، ثم **إنشاء حساب خدمة** باسم `github-test-lab` ودور **Editor** (محرر) — لهذا المشروع فقط.
