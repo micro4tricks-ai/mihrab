@@ -204,11 +204,10 @@
       list.replaceChildren(el('p', 'hint', T('خوادم الخرائط المفتوحة لا تستجيب الآن. استخدم خرائط جوجل أو حاول لاحقاً.')), maps);
     }
   }
-  // The public Overpass servers are often busy: try them in turn, 20 seconds each.
   async function overpass(q) {
     // The public servers are often busy: ask them all at once and take the first answer.
     const servers = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter',
-      'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+      'https://overpass.private.coffee/api/interpreter'];
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), 40000);
     try {

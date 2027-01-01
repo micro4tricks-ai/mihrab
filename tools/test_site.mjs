@@ -80,3 +80,11 @@ test('the page has no style block of its own: its styles are the files of css/, 
   const dir = site();
   try { const x = stampSite(dir); for (const s of sheets) assert.match(x[s.file] || '', /^[0-9a-f]{10}$/, `${s.file} got no stamp`); } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('the mosque search asks three map servers only, and the daily check asks the same ones', () => {
+  // The place a person searches around goes to these servers: a new one is a privacy decision (and a line in privacy.html).
+  const hosts = (f) => [...readFileSync(path.join(root, f), 'utf8').matchAll(/https:\/\/([^/']+)\/[^']*interpreter'/g)].map((m) => m[1]);
+  const want = ['overpass-api.de', 'overpass.kumi.systems', 'overpass.private.coffee'];
+  assert.deepEqual(hosts('js/tools.js'), want);
+  assert.deepEqual(hosts('tools/check_sources.mjs'), want);
+});
