@@ -599,7 +599,7 @@ window.noonI18n.use({
   'انتهت الاستراحة': 'Descanso terminado',
   'خذ استراحة قصيرة، ثم ابدأ الجلسة التالية.': 'Tómate un descanso corto y luego empieza la siguiente sesión.',
   'جاهز لجلسة تركيز جديدة؟': '¿Listo para una nueva sesión de concentración?',
-  'سجّل الدخول ببريدك الإلكتروني وكلمة مرور، واستخدمهما على كل أجهزتك ليظهر عليها ما تحفظه في التطبيق.': "Inicia sesión con tu correo y una contraseña, y úsalos en todos tus dispositivos para ver en ellos lo que guardas en la app.",
+  'سجّل الدخول ببريدك الإلكتروني وكلمة مرور، واستخدمهما على كل أجهزتك ليظهر عليها معظم ما تحفظه في التطبيق.': "Inicia sesión con tu correo y una contraseña, y úsalos en todos tus dispositivos para ver en ellos la mayor parte de lo que guardas en la app.",
   'تُحفظ نسخة منه في حسابك على الخادم، ومن ذلك المهام والملاحظات والعادات، وسجل الصلوات والصيام، والقراءة والحفظ، ومبالغ حاسبة الزكاة، والمدينة والإعدادات.': "En tu cuenta, en el servidor, se guarda una copia que incluye tus tareas, notas y hábitos, el registro de oraciones y ayunos, tu lectura y memorización, los importes de la calculadora de zakat, y tu ciudad y tus ajustes.",
   'سياسة الخصوصية': "Política de privacidad",
   'كلمة المرور': 'Contraseña',
@@ -1518,6 +1518,7 @@ window.noonI18n.use({
   'يوقف الحركات والانتقالات في الصفحة.': 'Detiene las animaciones y transiciones de la página.',
   'اهتزاز خفيف عند اللمس': 'Vibración suave al tocar',
   'عند إتمام مهمة أو التسبيح أو التنقل بين الشاشات.': 'Al terminar una tarea, contar un tasbih o moverte entre pantallas.',
+  'حجم الخط ينتقل مع المزامنة إلى أجهزتك الأخرى. أما إعدادات العرض واللمس فخاصة بهذا الجهاز.': "El tamaño del texto se sincroniza con tus otros dispositivos. Los ajustes de pantalla y tacto son solo de este dispositivo.",
   'هذه الإعدادات خاصة بهذا الجهاز، ولا تنتقل مع المزامنة.': 'Estos ajustes son de este dispositivo y no se sincronizan.',
   'وقت الإقامة لكل صلاة': 'Hora de la iqama para cada oración',
   'مثل الكل': 'Igual para todas',
@@ -1861,7 +1862,7 @@ window.noonI18n.use({
   'كتب المتقدّمين بنص المؤلف وحده دون حواشي المحققين ومقدماتهم. حمِّل القسم الذي تريده مرة واحدة، ثم اقرأ كتبه وابحث فيها دون إنترنت.': "Libros clásicos: solo el texto del autor, sin las notas ni introducciones de los editores. Descarga una materia una vez y luego lee y busca en sus libros sin conexión (en árabe).",
   'التاريخ حسب تقويم أم القرى، وقد يختلف يوماً عن رؤية الهلال في بلدك؛ عدّله من الإعدادات.': "Las fechas siguen el calendario Umm al-Qura y pueden diferir en un día del avistamiento de la luna donde vives; ajústalo en los ajustes.",
   'قد لا تكون كل المساجد مسجّلة في الخريطة.': "Puede que no todas las mezquitas estén en el mapa.",
-  'عند البحث تُرسَل إحداثيات المكان الذي تبحث حوله (موقعك أو المدينة) إلى خوادم عامة تبحث في خرائط OpenStreetMap، وإلى خرائط جوجل إذا فتحتها من هنا.': "Al buscar, las coordenadas del lugar alrededor del cual buscas (tu ubicación o la ciudad) se envían a servidores públicos que buscan en los mapas de OpenStreetMap, y a Google Maps si lo abres desde aquí.",
+  'عند البحث تُرسَل إحداثيات المكان الذي تبحث حوله (موقعك أو المدينة) إلى خوادم عامة تبحث في خرائط OpenStreetMap، وإلى خرائط جوجل إذا فتحتها من هنا.': "Al buscar, las coordenadas del lugar alrededor del cual buscas (tu ubicación o la ciudad) se envían a servidores de acceso público que buscan en los mapas de OpenStreetMap, y a Google Maps si lo abres desde aquí.",
   'بجودة تصل إلى 1080p ودون إعلانات. للشاشة الكاملة استخدم زر التكبير في الفيديو.': "Hasta 1080p y sin anuncios. Para pantalla completa, usa el botón de pantalla completa del vídeo.",
   'بجودة تصل إلى 1080p. للشاشة الكاملة استخدم زر التكبير في الفيديو.': "Hasta 1080p. Para pantalla completa, usa el botón de pantalla completa del vídeo.",
   'تعذّر الحفظ على هذا الجهاز: مساحة التخزين ممتلئة. ما تغيّره الآن يبقى حتى إغلاق الصفحة فقط. احذف كتباً محفوظة أو صورة الخلفية ثم أعد المحاولة.': "No se pudo guardar en este dispositivo: el almacenamiento está lleno. Lo que cambies ahora solo se conserva hasta cerrar la página. Elimina algunos libros guardados o la foto de fondo e inténtalo de nuevo.",
@@ -1934,5 +1935,5 @@ window.noonI18n.use({
   'تتغير المواقيت والتاريخ وحدها إذا انتقلت إلى مكان آخر. لا يزامن التطبيق موقعك الدقيق، ولا يرسله إلى أحد إلا إذا بحثت عن المساجد القريبة.': "Los horarios y la fecha cambian solos si vas a otro lugar. La app no sincroniza tu ubicación exacta ni la envía a nadie, salvo si buscas mezquitas cercanas.",
   'اضغط «استخدم موقعي الحالي» مرة واحدة، لتتبع المواقيت مكانك من بعدها.': "Pulsa «Usar mi ubicación actual» una vez y desde entonces los horarios te seguirán.",
   'تتبع المواقيت مكانك والتطبيق مغلق أيضاً.': "Los horarios te siguen también con la app cerrada.",
-  'إذا وافقت، يقرأ التطبيق موقع جهازك كل نصف ساعة تقريباً، حتى وهو مغلق أو غير مستخدم، لتتغير مواقيت الأذان معك إذا سافرت. ولا يرسل هذا الموقع إلى أحد. للموافقة اختر «السماح طوال الوقت» في الصفحة التي تفتح.': "Si aceptas, la app lee la ubicación de tu dispositivo cada media hora aproximadamente, incluso cuando está cerrada o no la usas, para que los horarios del adhan cambien contigo si viajas. No envía esa ubicación a nadie. Para aceptar, elige «Permitir todo el tiempo» en la página que se abre."
+  'إذا وافقت، يقرأ التطبيق موقع جهازك كل نصف ساعة تقريباً، حتى والتطبيق مغلق أو غير مستخدم، لتتغير مواقيت الأذان معك إذا سافرت. ولا يرسل هذا الموقع إلى أحد. للموافقة اختر «السماح طوال الوقت» في الصفحة التي تفتح.': "Si aceptas, la app lee la ubicación de tu dispositivo cada media hora aproximadamente, incluso cuando está cerrada o no la usas, para que los horarios del adhan cambien contigo si viajas. No envía esa ubicación a nadie. Para aceptar, elige «Permitir todo el tiempo» en la página que se abre."
 });

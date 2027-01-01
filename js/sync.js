@@ -400,7 +400,12 @@
     const yes = document.createElement('button'); yes.type = 'button'; yes.className = 'btn btn-primary'; yes.textContent = T('نعم، هذا حسابي');
     const no = document.createElement('button'); no.type = 'button'; no.className = 'btn btn-quiet'; no.textContent = T('ليس حسابي');
     yes.addEventListener('click', () => { start(); renderUI(); });
-    no.addEventListener('click', async () => { hideConfirm(); await client.auth.signOut(); renderUI(T('خرجنا من ذلك الحساب. بياناتك بقيت على هذا الجهاز ولم تُرسَل.')); });
+    no.addEventListener('click', async () => {
+      await client.auth.signOut();
+      if (user) { renderUI(T('تعذّر الاتصال. تأكد من الإنترنت وحاول مرة أخرى.')); return; } // as in syncOut below
+      hideConfirm();
+      renderUI(T('خرجنا من ذلك الحساب. بياناتك بقيت على هذا الجهاز ولم تُرسَل.'));
+    });
     const row = document.createElement('div'); row.className = 'form-actions'; row.append(yes, no);
     confirmBox.append(p, row);
     $('syncSignedIn').prepend(confirmBox);
@@ -538,6 +543,8 @@
   $('syncNow').addEventListener('click', () => syncNow());
   $('syncOut').addEventListener('click', async () => {
     await client.auth.signOut();
+    // Offline with an expired session the library keeps the account: still signed in, so say so.
+    if (user) { renderUI(T('تعذّر الاتصال. تأكد من الإنترنت وحاول مرة أخرى.')); return; }
     meta = { ts: meta.ts, base: {}, tombs: {} };
     saveMeta();
     renderUI(T('سجّلت الخروج. بياناتك باقية على هذا الجهاز، وما زُومِن منها باقٍ في حسابك.'));

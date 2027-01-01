@@ -261,7 +261,7 @@
         optL.append(choice(T(label), T(sub), !!A[k], () => { X.set(k, !A[k]); draw(); }));
       });
       optG.append(optL);
-      box.append(sizeG, optG, el('p', 'st-note', T('هذه الإعدادات خاصة بهذا الجهاز، ولا تنتقل مع المزامنة.')));
+      box.append(sizeG, optG, el('p', 'st-note', T('حجم الخط ينتقل مع المزامنة إلى أجهزتك الأخرى. أما إعدادات العرض واللمس فخاصة بهذا الجهاز.')));
     };
     draw();
   }

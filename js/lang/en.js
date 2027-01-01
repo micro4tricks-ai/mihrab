@@ -414,7 +414,7 @@ window.noonI18n.use({
   "خذ استراحة قصيرة، ثم ابدأ الجلسة التالية.": "Take a short break, then start the next session.",
   "جاهز لجلسة تركيز جديدة؟": "Ready for a new focus session?",
   // Sign in with a password
-  'سجّل الدخول ببريدك الإلكتروني وكلمة مرور، واستخدمهما على كل أجهزتك ليظهر عليها ما تحفظه في التطبيق.': "Sign in with your email and a password, and use them on all your devices to see on each of them what you keep in the app.",
+  'سجّل الدخول ببريدك الإلكتروني وكلمة مرور، واستخدمهما على كل أجهزتك ليظهر عليها معظم ما تحفظه في التطبيق.': "Sign in with your email and a password, and use them on all your devices to see on each of them most of what you keep in the app.",
   'تُحفظ نسخة منه في حسابك على الخادم، ومن ذلك المهام والملاحظات والعادات، وسجل الصلوات والصيام، والقراءة والحفظ، ومبالغ حاسبة الزكاة، والمدينة والإعدادات.': "A copy of it is kept in your account on the server, including your tasks, notes and habits, the prayer and fasting logs, your reading and memorisation, the amounts in the zakat calculator, and your city and settings.",
   'سياسة الخصوصية': "Privacy policy",
   "كلمة المرور": "Password",
@@ -1365,6 +1365,7 @@ window.noonI18n.use({
   'يوقف الحركات والانتقالات في الصفحة.': 'Stops the animations and transitions on the page.',
   'اهتزاز خفيف عند اللمس': 'Light vibration on touch',
   'عند إتمام مهمة أو التسبيح أو التنقل بين الشاشات.': 'When you finish a task, count a tasbih or move between screens.',
+  'حجم الخط ينتقل مع المزامنة إلى أجهزتك الأخرى. أما إعدادات العرض واللمس فخاصة بهذا الجهاز.': "The text size syncs to your other devices. The display and touch settings belong to this device only.",
   'هذه الإعدادات خاصة بهذا الجهاز، ولا تنتقل مع المزامنة.': 'These settings belong to this device and are not synced.',
   // Iqamah per prayer (2.6.0)
   'وقت الإقامة لكل صلاة': 'Iqamah time for each prayer',
@@ -1789,5 +1790,5 @@ window.noonI18n.use({
   'تتغير المواقيت والتاريخ وحدها إذا انتقلت إلى مكان آخر. لا يزامن التطبيق موقعك الدقيق، ولا يرسله إلى أحد إلا إذا بحثت عن المساجد القريبة.': "The times and the date change by themselves when you move to another place. The app does not sync your exact location, and sends it to no one unless you search for nearby mosques.",
   'اضغط «استخدم موقعي الحالي» مرة واحدة، لتتبع المواقيت مكانك من بعدها.': "Tap “Use my current location” once, and the times follow you from then on.",
   'تتبع المواقيت مكانك والتطبيق مغلق أيضاً.': "The times follow you even while the app is closed.",
-  'إذا وافقت، يقرأ التطبيق موقع جهازك كل نصف ساعة تقريباً، حتى وهو مغلق أو غير مستخدم، لتتغير مواقيت الأذان معك إذا سافرت. ولا يرسل هذا الموقع إلى أحد. للموافقة اختر «السماح طوال الوقت» في الصفحة التي تفتح.': "If you agree, the app reads your device’s location about every half hour, even when it is closed or not in use, so the adhan times change with you on a journey. It sends this location to no one. To agree, choose “Allow all the time” on the page that opens."
+  'إذا وافقت، يقرأ التطبيق موقع جهازك كل نصف ساعة تقريباً، حتى والتطبيق مغلق أو غير مستخدم، لتتغير مواقيت الأذان معك إذا سافرت. ولا يرسل هذا الموقع إلى أحد. للموافقة اختر «السماح طوال الوقت» في الصفحة التي تفتح.': "If you agree, the app reads your device’s location about every half hour, even when the app is closed or not in use, so the adhan times change with you on a journey. It sends this location to no one. To agree, choose “Allow all the time” on the page that opens."
 });

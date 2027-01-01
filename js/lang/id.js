@@ -599,7 +599,7 @@ window.noonI18n.use({
   'انتهت الاستراحة': 'Istirahat selesai',
   'خذ استراحة قصيرة، ثم ابدأ الجلسة التالية.': 'Istirahatlah sebentar, lalu mulai sesi berikutnya.',
   'جاهز لجلسة تركيز جديدة؟': 'Siap untuk sesi fokus baru?',
-  'سجّل الدخول ببريدك الإلكتروني وكلمة مرور، واستخدمهما على كل أجهزتك ليظهر عليها ما تحفظه في التطبيق.': "Masuk dengan email dan kata sandi Anda, lalu gunakan keduanya di semua perangkat agar yang Anda simpan di aplikasi muncul di semuanya.",
+  'سجّل الدخول ببريدك الإلكتروني وكلمة مرور، واستخدمهما على كل أجهزتك ليظهر عليها معظم ما تحفظه في التطبيق.': "Masuk dengan email dan kata sandi Anda, lalu gunakan keduanya di semua perangkat agar sebagian besar yang Anda simpan di aplikasi muncul di semuanya.",
   'تُحفظ نسخة منه في حسابك على الخادم، ومن ذلك المهام والملاحظات والعادات، وسجل الصلوات والصيام، والقراءة والحفظ، ومبالغ حاسبة الزكاة، والمدينة والإعدادات.': "Salinannya disimpan di akun Anda di server, termasuk tugas, catatan, dan kebiasaan Anda, riwayat salat dan puasa, bacaan dan hafalan, jumlah di kalkulator zakat, serta kota dan pengaturan Anda.",
   'سياسة الخصوصية': "Kebijakan privasi",
   'كلمة المرور': 'Kata sandi',
@@ -943,8 +943,8 @@ window.noonI18n.use({
   'من هجري إلى ميلادي': 'Hijriah ke Masehi',
   'السنة': 'Tahun',
   'تاريخ غير صحيح أو خارج مدى التقويم.': 'Tanggal tidak valid, atau di luar jangkauan kalender.',
-  'احفظ مهامك وملاحظاتك وسجلاتك وقراءتك وإعداداتك في ملف، واسترجعها على أي جهاز من غير حساب.': "Simpan tugas, catatan, riwayat, bacaan, dan pengaturan Anda ke sebuah file, lalu pulihkan di perangkat mana pun tanpa akun.",
-  'الملف غير مشفّر: من يفتحه يقرأ ما فيه، ومنه سجل الصلوات والصيام ومبالغ حاسبة الزكاة، فاحفظه في مكان آمن. وليس فيه بيانات الدخول إلى حسابك ولا موقعك الدقيق.': "File ini tidak dienkripsi: siapa pun yang membukanya dapat membaca isinya, termasuk riwayat salat dan puasa serta jumlah di kalkulator zakat, jadi simpanlah di tempat yang aman. File ini tidak berisi data masuk akun Anda maupun lokasi persis Anda.",
+  'احفظ مهامك وملاحظاتك وسجلاتك وقراءتك وإعداداتك في ملف، واسترجعها على أي جهاز من غير حساب.': "Simpan tugas, catatan, riwayat ibadah, bacaan, dan pengaturan Anda ke sebuah file, lalu pulihkan di perangkat mana pun tanpa akun.",
+  'الملف غير مشفّر: من يفتحه يقرأ ما فيه، ومنه سجل الصلوات والصيام ومبالغ حاسبة الزكاة، فاحفظه في مكان آمن. وليس فيه بيانات الدخول إلى حسابك ولا موقعك الدقيق.': "File ini tidak dienkripsi: siapa pun yang membukanya dapat membaca isinya, termasuk riwayat salat dan puasa serta jumlah di kalkulator zakat, jadi simpanlah di tempat yang aman. File ini tidak berisi data untuk masuk ke akun Anda maupun lokasi persis Anda.",
   'حفظ نسخة احتياطية': 'Simpan cadangan',
   'حُفظت النسخة في التنزيلات.': 'Cadangan disimpan ke folder unduhan.',
   'تعذّر حفظ النسخة.': 'Gagal menyimpan cadangan.',
@@ -1091,7 +1091,7 @@ window.noonI18n.use({
   'هل تريد مزامنة بيانات التطبيق على هذا الجهاز مع هذا الحساب؟': "Sinkronkan data aplikasi di perangkat ini dengan akun tersebut?",
   'نعم، هذا حسابي': 'Ya, ini akun saya',
   'ليس حسابي': 'Bukan akun saya',
-  'بيانات التطبيق على هذا الجهاز كانت تُزامَن مع حساب آخر، وأنت الآن في حساب': "Data aplikasi di perangkat ini disinkronkan dengan akun lain, dan sekarang Anda masuk sebagai",
+  'بيانات التطبيق على هذا الجهاز كانت تُزامَن مع حساب آخر، وأنت الآن في حساب': "Data aplikasi di perangkat ini sebelumnya disinkronkan dengan akun lain, dan sekarang Anda masuk sebagai",
   'هل تدمجها في هذا الحساب، أم تبدأ من بياناته؟': 'Gabungkan ke akun ini, atau mulai dari data akun ini?',
   'ادمجها في هذا الحساب': 'Gabungkan ke akun ini',
   'ابدأ من بيانات هذا الحساب (مع نسخة احتياطية على الجهاز)': 'Mulai dari data akun ini (simpan cadangan di perangkat ini)',
@@ -1518,6 +1518,7 @@ window.noonI18n.use({
   'يوقف الحركات والانتقالات في الصفحة.': 'Menghentikan animasi dan transisi di halaman.',
   'اهتزاز خفيف عند اللمس': 'Getaran ringan saat disentuh',
   'عند إتمام مهمة أو التسبيح أو التنقل بين الشاشات.': 'Saat Anda menyelesaikan tugas, menghitung tasbih, atau berpindah layar.',
+  'حجم الخط ينتقل مع المزامنة إلى أجهزتك الأخرى. أما إعدادات العرض واللمس فخاصة بهذا الجهاز.': "Ukuran teks ikut disinkronkan ke perangkat Anda yang lain. Pengaturan tampilan dan sentuhan hanya berlaku di perangkat ini.",
   'هذه الإعدادات خاصة بهذا الجهاز، ولا تنتقل مع المزامنة.': 'Pengaturan ini milik perangkat ini dan tidak disinkronkan.',
   'وقت الإقامة لكل صلاة': 'Waktu iqamah untuk setiap salat',
   'مثل الكل': 'Sama untuk semua',
@@ -1934,5 +1935,5 @@ window.noonI18n.use({
   'تتغير المواقيت والتاريخ وحدها إذا انتقلت إلى مكان آخر. لا يزامن التطبيق موقعك الدقيق، ولا يرسله إلى أحد إلا إذا بحثت عن المساجد القريبة.': "Waktu salat dan tanggal berubah sendiri saat Anda pindah ke tempat lain. Aplikasi tidak menyinkronkan lokasi persis Anda, dan tidak mengirimnya ke siapa pun kecuali jika Anda mencari masjid terdekat.",
   'اضغط «استخدم موقعي الحالي» مرة واحدة، لتتبع المواقيت مكانك من بعدها.': "Ketuk “Gunakan lokasi saya saat ini” sekali, lalu waktu salat akan mengikuti Anda.",
   'تتبع المواقيت مكانك والتطبيق مغلق أيضاً.': "Waktu salat mengikuti Anda meski aplikasi tertutup.",
-  'إذا وافقت، يقرأ التطبيق موقع جهازك كل نصف ساعة تقريباً، حتى وهو مغلق أو غير مستخدم، لتتغير مواقيت الأذان معك إذا سافرت. ولا يرسل هذا الموقع إلى أحد. للموافقة اختر «السماح طوال الوقت» في الصفحة التي تفتح.': "Jika Anda setuju, aplikasi membaca lokasi perangkat Anda kira-kira setiap setengah jam, bahkan saat aplikasi tertutup atau tidak digunakan, agar waktu azan ikut berubah saat Anda bepergian. Lokasi ini tidak dikirim ke siapa pun. Untuk menyetujui, pilih “Izinkan sepanjang waktu” di halaman yang terbuka."
+  'إذا وافقت، يقرأ التطبيق موقع جهازك كل نصف ساعة تقريباً، حتى والتطبيق مغلق أو غير مستخدم، لتتغير مواقيت الأذان معك إذا سافرت. ولا يرسل هذا الموقع إلى أحد. للموافقة اختر «السماح طوال الوقت» في الصفحة التي تفتح.': "Jika Anda setuju, aplikasi membaca lokasi perangkat Anda kira-kira setiap setengah jam, bahkan saat aplikasi tertutup atau tidak digunakan, agar waktu azan ikut berubah saat Anda bepergian. Lokasi ini tidak dikirim ke siapa pun. Untuk menyetujui, pilih “Izinkan sepanjang waktu” di halaman yang terbuka."
 });

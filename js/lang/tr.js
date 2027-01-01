@@ -599,7 +599,7 @@ window.noonI18n.use({
   'انتهت الاستراحة': 'Mola bitti',
   'خذ استراحة قصيرة، ثم ابدأ الجلسة التالية.': 'Kısa bir mola verin, sonra bir sonraki oturumu başlatın.',
   'جاهز لجلسة تركيز جديدة؟': 'Yeni bir odak oturumuna hazır mısınız?',
-  'سجّل الدخول ببريدك الإلكتروني وكلمة مرور، واستخدمهما على كل أجهزتك ليظهر عليها ما تحفظه في التطبيق.': "E-posta ve şifrenizle giriş yapın ve bunları tüm cihazlarınızda kullanın; uygulamada sakladıklarınız hepsinde görünür.",
+  'سجّل الدخول ببريدك الإلكتروني وكلمة مرور، واستخدمهما على كل أجهزتك ليظهر عليها معظم ما تحفظه في التطبيق.': "E-posta ve şifrenizle giriş yapın ve bunları tüm cihazlarınızda kullanın; uygulamada sakladıklarınızın çoğu hepsinde görünür.",
   'تُحفظ نسخة منه في حسابك على الخادم، ومن ذلك المهام والملاحظات والعادات، وسجل الصلوات والصيام، والقراءة والحفظ، ومبالغ حاسبة الزكاة، والمدينة والإعدادات.': "Bunların bir kopyası sunucudaki hesabınızda saklanır; görevleriniz, notlarınız ve alışkanlıklarınız, namaz ve oruç kayıtları, okuma ve ezber, zekât hesaplayıcısındaki tutarlar, şehriniz ve ayarlarınız da buna dahildir.",
   'سياسة الخصوصية': "Gizlilik politikası",
   'كلمة المرور': 'Şifre',
@@ -1518,6 +1518,7 @@ window.noonI18n.use({
   'يوقف الحركات والانتقالات في الصفحة.': 'Sayfadaki animasyonları ve geçişleri durdurur.',
   'اهتزاز خفيف عند اللمس': 'Dokunmada hafif titreşim',
   'عند إتمام مهمة أو التسبيح أو التنقل بين الشاشات.': 'Bir görevi bitirdiğinizde, tesbih saydığınızda veya ekranlar arasında geçtiğinizde.',
+  'حجم الخط ينتقل مع المزامنة إلى أجهزتك الأخرى. أما إعدادات العرض واللمس فخاصة بهذا الجهاز.': "Yazı boyutu eşitlemeyle diğer cihazlarınıza da geçer. Ekran ve dokunma ayarları ise yalnızca bu cihaza aittir.",
   'هذه الإعدادات خاصة بهذا الجهاز، ولا تنتقل مع المزامنة.': 'Bu ayarlar bu cihaza aittir ve eşitlenmez.',
   'وقت الإقامة لكل صلاة': 'Her namaz için kamet zamanı',
   'مثل الكل': 'Tümüyle aynı',
@@ -1861,7 +1862,7 @@ window.noonI18n.use({
   'كتب المتقدّمين بنص المؤلف وحده دون حواشي المحققين ومقدماتهم. حمِّل القسم الذي تريده مرة واحدة، ثم اقرأ كتبه وابحث فيها دون إنترنت.': "Klasik eserler: yalnızca müellifin metni, muhakkiklerin notları ve mukaddimeleri olmadan. Bir konuyu bir kez indirin, sonra kitaplarını çevrimdışı okuyun ve içlerinde arayın (Arapça).",
   'التاريخ حسب تقويم أم القرى، وقد يختلف يوماً عن رؤية الهلال في بلدك؛ عدّله من الإعدادات.': "Tarihler Ümmü'l-Kurâ takvimine göredir ve bulunduğunuz yerdeki hilal gözlemine göre bir gün farklı olabilir; ayarlardan düzeltebilirsiniz.",
   'قد لا تكون كل المساجد مسجّلة في الخريطة.': "Her cami haritada kayıtlı olmayabilir.",
-  'عند البحث تُرسَل إحداثيات المكان الذي تبحث حوله (موقعك أو المدينة) إلى خوادم عامة تبحث في خرائط OpenStreetMap، وإلى خرائط جوجل إذا فتحتها من هنا.': "Arama yaptığınızda, çevresinde arama yapılan yerin koordinatları (konumunuz veya şehir) OpenStreetMap haritalarında arama yapan herkese açık sunuculara, buradan açarsanız Google Haritalar’a da gönderilir.",
+  'عند البحث تُرسَل إحداثيات المكان الذي تبحث حوله (موقعك أو المدينة) إلى خوادم عامة تبحث في خرائط OpenStreetMap، وإلى خرائط جوجل إذا فتحتها من هنا.': "Arama yaptığınızda, çevresinde arama yapılan yerin koordinatları (konumunuz veya şehir) herkese açık olan ve OpenStreetMap haritalarında arama yapan sunuculara, buradan açarsanız Google Haritalar’a da gönderilir.",
   'بجودة تصل إلى 1080p ودون إعلانات. للشاشة الكاملة استخدم زر التكبير في الفيديو.': "1080p'ye kadar ve reklamsız. Tam ekran için videonun tam ekran düğmesini kullanın.",
   'بجودة تصل إلى 1080p. للشاشة الكاملة استخدم زر التكبير في الفيديو.': "1080p'ye kadar. Tam ekran için videonun tam ekran düğmesini kullanın.",
   'تعذّر الحفظ على هذا الجهاز: مساحة التخزين ممتلئة. ما تغيّره الآن يبقى حتى إغلاق الصفحة فقط. احذف كتباً محفوظة أو صورة الخلفية ثم أعد المحاولة.': "Bu cihaza kaydedilemedi: depolama alanı dolu. Şimdi yaptığınız değişiklikler yalnızca sayfa kapanana kadar kalır. Kayıtlı kitaplardan bazılarını veya arka plan fotoğrafını silip yeniden deneyin.",
@@ -1934,5 +1935,5 @@ window.noonI18n.use({
   'تتغير المواقيت والتاريخ وحدها إذا انتقلت إلى مكان آخر. لا يزامن التطبيق موقعك الدقيق، ولا يرسله إلى أحد إلا إذا بحثت عن المساجد القريبة.': "Başka bir yere geçtiğinizde vakitler ve tarih kendiliğinden değişir. Uygulama tam konumunuzu eşitlemez ve yakındaki camileri aramadığınız sürece kimseye göndermez.",
   'اضغط «استخدم موقعي الحالي» مرة واحدة، لتتبع المواقيت مكانك من بعدها.': "“Mevcut konumumu kullan”a bir kez dokunun; vakitler bundan sonra sizi takip eder.",
   'تتبع المواقيت مكانك والتطبيق مغلق أيضاً.': "Vakitler uygulama kapalıyken de sizi takip eder.",
-  'إذا وافقت، يقرأ التطبيق موقع جهازك كل نصف ساعة تقريباً، حتى وهو مغلق أو غير مستخدم، لتتغير مواقيت الأذان معك إذا سافرت. ولا يرسل هذا الموقع إلى أحد. للموافقة اختر «السماح طوال الوقت» في الصفحة التي تفتح.': "Kabul ederseniz uygulama, kapalıyken veya kullanılmıyorken bile cihazınızın konumunu yaklaşık yarım saatte bir okur; böylece yolculukta ezan vakitleri sizinle birlikte değişir. Bu konumu kimseye göndermez. Kabul etmek için açılan sayfada “Her zaman izin ver”i seçin."
+  'إذا وافقت، يقرأ التطبيق موقع جهازك كل نصف ساعة تقريباً، حتى والتطبيق مغلق أو غير مستخدم، لتتغير مواقيت الأذان معك إذا سافرت. ولا يرسل هذا الموقع إلى أحد. للموافقة اختر «السماح طوال الوقت» في الصفحة التي تفتح.': "Kabul ederseniz uygulama, kapalıyken veya kullanılmıyorken bile cihazınızın konumunu yaklaşık yarım saatte bir okur; böylece yolculukta ezan vakitleri sizinle birlikte değişir. Bu konumu kimseye göndermez. Kabul etmek için açılan sayfada “Her zaman izin ver”i seçin."
 });
