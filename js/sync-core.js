@@ -99,6 +99,15 @@
     return JSON.stringify(merge3(b, m, t, mineNewer));
   }
 
+  // Settings that were synced once (until 3.1.2) and now stay on each device: the amounts in the zakat calculator.
+  const LOCAL_ONLY = ['noon-sweep-zakat'];
+  // Takes them out of the account's copy (in place) and returns what was there: { storageKey: value }.
+  function takeLocalOnly(doc) {
+    const out = {}, s = doc && doc.settings;
+    if (s) for (const k of LOCAL_ONLY) if (Object.prototype.hasOwnProperty.call(s, k)) { out[k] = s[k] && s[k].value; delete s[k]; }
+    return out;
+  }
+
   // bases: { storageKey: value } as both sides last agreed (kept by sync.js), or nothing.
   function merge(local, remote, now, bases) {
     const r = remote || {};
@@ -110,7 +119,9 @@
     for (const t of r.tasks || []) byId.set(String(t.id), t);
     for (const t of local.tasks || []) {
       const other = byId.get(String(t.id));
-      if (!other || (t.updatedAt || 0) >= (other.updatedAt || 0)) byId.set(String(t.id), t);
+      // On a tie the account's copy stays (an edit made here carries a new stamp): were each device to keep its own,
+      // two with the same untouched sample task would overwrite each other for as long as both are open.
+      if (!other || (t.updatedAt || 0) > (other.updatedAt || 0)) byId.set(String(t.id), t);
     }
     const tasks = [...byId.values()].filter((t) => !(tombs[t.id] && tombs[t.id] >= (t.updatedAt || 0)));
 
@@ -136,5 +147,5 @@
     return { v: 1, tasks, tombs, settings };
   }
 
-  root.noonSyncCore = { stable, taskKey, canon, stampLocal, merge, merge3, mergeStored };
+  root.noonSyncCore = { LOCAL_ONLY, takeLocalOnly, stable, taskKey, canon, stampLocal, merge, merge3, mergeStored };
 })(typeof window !== 'undefined' ? window : globalThis);

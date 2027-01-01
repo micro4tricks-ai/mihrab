@@ -7,13 +7,14 @@
   // Anything that stops this file half-way would leave the account page empty (all of its parts
   // start hidden): say so on the page instead, and keep the error for the emulator check.
   const TASKS_KEY = 'noon-sweep-v2';
-  // Per-device things (focus timer, the sound mix, photo background, music folder) stay local.
+  // Per-device things (focus timer, the sound mix, photo background, music folder) stay local, and so do the
+  // amounts in the zakat calculator (core.LOCAL_ONLY in sync-core.js, synced until 3.1.2).
   // Settings read once at page load (applied by reloading) ...
   const RELOAD_KEYS = ['noon-sweep-place', 'noon-sweep-look', 'noon-sweep-lang'];
   // ... and views that refresh themselves live when another device changes them.
   const LIVE_KEYS = ['noon-sweep-notes', 'noon-sweep-cards', 'noon-sweep-habits', 'noon-sweep-adhkar',
     'noon-sweep-distractions', 'noon-sweep-focuslog', 'noon-sweep-prayer-alerts', 'noon-sweep-quran', 'noon-sweep-sunnah',
-    'noon-sweep-library', 'noon-sweep-card-look', 'noon-sweep-prayers', 'noon-sweep-zakat', 'noon-sweep-hifz', 'noon-sweep-reminders',
+    'noon-sweep-library', 'noon-sweep-card-look', 'noon-sweep-prayers', 'noon-sweep-hifz', 'noon-sweep-reminders',
     'noon-sweep-today', 'noon-sweep-mushafs'];
   const SETTINGS_KEYS = RELOAD_KEYS.concat(LIVE_KEYS);
   // Saved on every tap or pause in typing (the adhkar counters, the tasbih, the notes): pushed 10 s
@@ -221,12 +222,19 @@
         const local = { tasks: stamped.tasks, tombs: stamped.tombs, settings: localSettings() };
         // The server's copy, without keys that would reshape the objects it is merged into.
         const remote = row && row.data ? JSON.parse(JSON.stringify(row.data), (k, v) => (k === '__proto__' || k === 'constructor' || k === 'prototype' ? undefined : v)) : {};
+        // What no longer syncs leaves the account's copy. A device still on an older version puts it back after
+        // every write it sees, so this device writes for that reason alone only once per account (two devices
+        // would otherwise answer each other for ever); later it goes with any other write.
+        const gone = core.takeLocalOnly(remote);
+        const purge = Object.keys(gone).length > 0 && meta.purgedFor !== user.id;
+        // The account may hold the only copy (the app was installed again): keep it on this device first.
+        if (purge) for (const k of Object.keys(gone)) if (get(k) === null && typeof gone[k] === 'string') setQuiet(k, gone[k]);
         // meta.agreed: each setting as this device and the account last agreed on it, so a setting changed on
         // both sides since then is merged part by part (two notes written on two devices both stay).
         const merged = core.merge(local, remote, now, meta.agreedFor === user.id ? meta.agreed : null);
         if (applyLocal(merged, allowReload)) return; // reloading
         agreed = merged;
-        if (core.canon(merged) === core.canon(remote)) break;
+        if (!purge && core.canon(merged) === core.canon(remote)) break;
         const body = { data: merged, updated_at: new Date(now).toISOString() };
         const { data: wrote, error: e2 } = await (row
           ? client.from('user_state').update(body).eq('user_id', user.id).eq('updated_at', row.updated_at)
@@ -234,7 +242,7 @@
         // Over the 4 MB a synced copy may hold (supabase/hardening.sql): say so, and stop retrying.
         if (e2 && e2.code === '23514') { tooBig = true; state = 'error'; renderUI(T('بياناتك أكبر من الحد المسموح للمزامنة (٤ ميجابايت). احذف بعض الملاحظات أو الكروت القديمة ثم حاول.')); return; }
         if (e2 && e2.code !== '23505') throw e2; // 23505: another device made the row first
-        if (!e2 && wrote && wrote.length) break;
+        if (!e2 && wrote && wrote.length) { if (purge) meta.purgedFor = user.id; break; }
         if (tries >= 3) throw new Error('sync conflict');
       }
       // The account now holds what was merged: that is the copy both sides agree on.
@@ -373,7 +381,8 @@
   // Start from the account's data: keep this device's copy aside, clear it, and reload to sync.
   function startFresh() {
     const backup = { owner: get(OWNER_KEY), at: Date.now(), values: {} };
-    for (const k of [TASKS_KEY].concat(SETTINGS_KEYS)) { const v = get(k); if (v !== null) backup.values[k] = v; }
+    const mine = SETTINGS_KEYS.concat(core.LOCAL_ONLY); // the other person's amounts go with the rest
+    for (const k of [TASKS_KEY].concat(mine)) { const v = get(k); if (v !== null) backup.values[k] = v; }
     try { store.setItem(BACKUP_KEY, JSON.stringify(backup)); } catch (_) {
       renderUI(T('لا تتسع ذاكرة الجهاز لنسخة احتياطية، فلم يُحذف شيء. اختر الدمج أو سجّل الخروج.'));
       return;
@@ -381,7 +390,7 @@
     applying++;
     try {
       if (window.noonTasks) window.noonTasks.set([]);
-      for (const k of SETTINGS_KEYS) store.removeItem(k);
+      for (const k of mine) store.removeItem(k);
     } finally { applying--; }
     meta = { ts: {}, base: {}, tombs: {} };
     saveMeta();

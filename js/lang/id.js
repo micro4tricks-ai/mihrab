@@ -600,7 +600,7 @@ window.noonI18n.use({
   'خذ استراحة قصيرة، ثم ابدأ الجلسة التالية.': 'Istirahatlah sebentar, lalu mulai sesi berikutnya.',
   'جاهز لجلسة تركيز جديدة؟': 'Siap untuk sesi fokus baru?',
   'سجّل الدخول ببريدك الإلكتروني وكلمة مرور، واستخدمهما على كل أجهزتك ليظهر عليها معظم ما تحفظه في التطبيق.': "Masuk dengan email dan kata sandi Anda, lalu gunakan keduanya di semua perangkat agar sebagian besar yang Anda simpan di aplikasi muncul di semuanya.",
-  'تُحفظ نسخة منه في حسابك على الخادم، ومن ذلك المهام والملاحظات والعادات، وسجل الصلوات والصيام، والقراءة والحفظ، ومبالغ حاسبة الزكاة، والمدينة والإعدادات.': "Salinannya disimpan di akun Anda di server, termasuk tugas, catatan, dan kebiasaan Anda, riwayat salat dan puasa, bacaan dan hafalan, jumlah di kalkulator zakat, serta kota dan pengaturan Anda.",
+  'تُحفظ نسخة منه في حسابك على الخادم، ومن ذلك المهام والملاحظات والعادات، وسجل الصلوات والصيام، والقراءة والحفظ، والمدينة والإعدادات.': "Salinannya disimpan di akun Anda di server, termasuk tugas, catatan, dan kebiasaan Anda, riwayat salat dan puasa, bacaan dan hafalan, serta kota dan pengaturan Anda.",
   'سياسة الخصوصية': "Kebijakan privasi",
   'كلمة المرور': 'Kata sandi',
   'حساب جديد': 'Akun baru',

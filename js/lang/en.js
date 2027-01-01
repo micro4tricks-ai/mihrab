@@ -415,7 +415,7 @@ window.noonI18n.use({
   "جاهز لجلسة تركيز جديدة؟": "Ready for a new focus session?",
   // Sign in with a password
   'سجّل الدخول ببريدك الإلكتروني وكلمة مرور، واستخدمهما على كل أجهزتك ليظهر عليها معظم ما تحفظه في التطبيق.': "Sign in with your email and a password, and use them on all your devices to see on each of them most of what you keep in the app.",
-  'تُحفظ نسخة منه في حسابك على الخادم، ومن ذلك المهام والملاحظات والعادات، وسجل الصلوات والصيام، والقراءة والحفظ، ومبالغ حاسبة الزكاة، والمدينة والإعدادات.': "A copy of it is kept in your account on the server, including your tasks, notes and habits, the prayer and fasting logs, your reading and memorisation, the amounts in the zakat calculator, and your city and settings.",
+  'تُحفظ نسخة منه في حسابك على الخادم، ومن ذلك المهام والملاحظات والعادات، وسجل الصلوات والصيام، والقراءة والحفظ، والمدينة والإعدادات.': "A copy of it is kept in your account on the server, including your tasks, notes and habits, the prayer and fasting logs, your reading and memorisation, and your city and settings.",
   'سياسة الخصوصية': "Privacy policy",
   "كلمة المرور": "Password",
   "حساب جديد": "New account",

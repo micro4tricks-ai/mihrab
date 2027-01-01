@@ -113,3 +113,26 @@ test('tasks: a device that could not read its saved tasks deletes nothing, and g
   const del = core.stampLocal([], base, {}, 5000);
   assert.equal(core.merge({ tasks: del.tasks, tombs: del.tombs, settings: {} }, remote, 5000).tasks.length, 0);
 });
+
+test('the zakat amounts are not synced: absent from the synced keys, and taken out of the account\'s copy', () => {
+  const src = readFileSync(path.join(root, 'js/sync.js'), 'utf8');
+  for (const k of core.LOCAL_ONLY) {
+    const lists = src.match(/const (RELOAD|LIVE|TAP)_KEYS = \[[^\]]*\]/g);
+    assert.equal(lists.length, 3);
+    assert.ok(!lists.join('').includes(`'${k}'`), `${k} is in a synced list of js/sync.js`);
+  }
+  assert.ok(plain(core.LOCAL_ONLY).includes('noon-sweep-zakat'));
+  const remote = { tasks: [], tombs: {}, settings: { 'noon-sweep-zakat': { ts: 5, value: '{"cash":"100"}' }, lang: { ts: 1, value: 'ar' } } };
+  assert.deepEqual(plain(core.takeLocalOnly(remote)), { 'noon-sweep-zakat': '{"cash":"100"}' });
+  const m = core.merge({ tasks: [], tombs: {}, settings: {} }, remote, 100);
+  assert.deepEqual(Object.keys(m.settings), ['lang']);
+  assert.deepEqual(plain(core.takeLocalOnly(remote)), {}, 'nothing left to take');
+  assert.deepEqual(plain(core.takeLocalOnly({})), {});
+});
+
+test('tasks: two devices with the same untouched sample task settle on one copy', () => {
+  const sample = (at) => ({ ...task(1, 'Example', 0), createdAt: at });
+  let row = core.merge({ tasks: [sample(100)], tombs: {}, settings: {} }, {}, 500);
+  const second = core.merge({ tasks: [sample(200)], tombs: {}, settings: {} }, plain(row), 600);
+  assert.equal(core.canon(second), core.canon(row), 'the second device takes the account\'s copy and writes nothing');
+});

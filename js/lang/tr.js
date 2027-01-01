@@ -600,7 +600,7 @@ window.noonI18n.use({
   'خذ استراحة قصيرة، ثم ابدأ الجلسة التالية.': 'Kısa bir mola verin, sonra bir sonraki oturumu başlatın.',
   'جاهز لجلسة تركيز جديدة؟': 'Yeni bir odak oturumuna hazır mısınız?',
   'سجّل الدخول ببريدك الإلكتروني وكلمة مرور، واستخدمهما على كل أجهزتك ليظهر عليها معظم ما تحفظه في التطبيق.': "E-posta ve şifrenizle giriş yapın ve bunları tüm cihazlarınızda kullanın; uygulamada sakladıklarınızın çoğu hepsinde görünür.",
-  'تُحفظ نسخة منه في حسابك على الخادم، ومن ذلك المهام والملاحظات والعادات، وسجل الصلوات والصيام، والقراءة والحفظ، ومبالغ حاسبة الزكاة، والمدينة والإعدادات.': "Bunların bir kopyası sunucudaki hesabınızda saklanır; görevleriniz, notlarınız ve alışkanlıklarınız, namaz ve oruç kayıtları, okuma ve ezber, zekât hesaplayıcısındaki tutarlar, şehriniz ve ayarlarınız da buna dahildir.",
+  'تُحفظ نسخة منه في حسابك على الخادم، ومن ذلك المهام والملاحظات والعادات، وسجل الصلوات والصيام، والقراءة والحفظ، والمدينة والإعدادات.': "Bunların bir kopyası sunucudaki hesabınızda saklanır; görevleriniz, notlarınız ve alışkanlıklarınız, namaz ve oruç kayıtları, okuma ve ezber, şehriniz ve ayarlarınız da buna dahildir.",
   'سياسة الخصوصية': "Gizlilik politikası",
   'كلمة المرور': 'Şifre',
   'حساب جديد': 'Yeni hesap',

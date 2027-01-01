@@ -600,7 +600,7 @@ window.noonI18n.use({
   'خذ استراحة قصيرة، ثم ابدأ الجلسة التالية.': 'Tómate un descanso corto y luego empieza la siguiente sesión.',
   'جاهز لجلسة تركيز جديدة؟': '¿Listo para una nueva sesión de concentración?',
   'سجّل الدخول ببريدك الإلكتروني وكلمة مرور، واستخدمهما على كل أجهزتك ليظهر عليها معظم ما تحفظه في التطبيق.': "Inicia sesión con tu correo y una contraseña, y úsalos en todos tus dispositivos para ver en ellos la mayor parte de lo que guardas en la app.",
-  'تُحفظ نسخة منه في حسابك على الخادم، ومن ذلك المهام والملاحظات والعادات، وسجل الصلوات والصيام، والقراءة والحفظ، ومبالغ حاسبة الزكاة، والمدينة والإعدادات.': "En tu cuenta, en el servidor, se guarda una copia que incluye tus tareas, notas y hábitos, el registro de oraciones y ayunos, tu lectura y memorización, los importes de la calculadora de zakat, y tu ciudad y tus ajustes.",
+  'تُحفظ نسخة منه في حسابك على الخادم، ومن ذلك المهام والملاحظات والعادات، وسجل الصلوات والصيام، والقراءة والحفظ، والمدينة والإعدادات.': "En tu cuenta, en el servidor, se guarda una copia que incluye tus tareas, notas y hábitos, el registro de oraciones y ayunos, tu lectura y memorización, y tu ciudad y tus ajustes.",
   'سياسة الخصوصية': "Política de privacidad",
   'كلمة المرور': 'Contraseña',
   'حساب جديد': 'Cuenta nueva',
