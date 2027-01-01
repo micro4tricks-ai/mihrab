@@ -282,15 +282,18 @@
   function buildAbout(box) {
     const card = el('div', 'st-about');
     const logo = el('img', 'st-logo'); logo.src = 'icons/icon-192.png'; logo.alt = '';
-    card.append(logo, el('b', '', T('مِحراب')), el('span', '', T('صدقة جارية: مجاني بالكامل، دون إعلانات ودون جمع بيانات.')));
+    card.append(logo, el('b', '', T('مِحراب')), el('span', '', T('صدقة جارية: مجاني بالكامل، دون إعلانات ودون تتبّع.')));
     box.append(card);
     const host = el('div', 'st-list st-pad');
     if (versionLine) { versionLine.hidden = false; host.append(versionLine); }
     box.append(host);
     const links = el('div', 'st-list');
-    [['موقع التطبيق', 'https://micro4tricks-ai.github.io/mihrab/'], ['الكود المصدري على GitHub', 'https://github.com/micro4tricks-ai/mihrab']].forEach(([t, href]) => {
+    // The privacy policy, in the app itself as well (Google Play asks for it): Arabic first, then English.
+    [['موقع التطبيق', 'https://micro4tricks-ai.github.io/mihrab/'],
+      ['سياسة الخصوصية', `https://micro4tricks-ai.github.io/mihrab/privacy.html${I.isAr ? '' : '#en'}`, 'ما يُحفظ، وأين، وكيف تحذفه'],
+      ['الكود المصدري على GitHub', 'https://github.com/micro4tricks-ai/mihrab']].forEach(([t, href, sub]) => {
       const a = el('a', 'st-row'); a.href = href; a.target = '_blank'; a.rel = 'noopener';
-      const txt = el('span', 'st-row-text'); txt.append(el('b', '', T(t)), el('small', '', href.replace('https://', '')));
+      const txt = el('span', 'st-row-text'); txt.append(el('b', '', T(t)), el('small', '', sub ? T(sub) : href.replace('https://', '')));
       a.append(txt, icon('chevron', 'st-chev'));
       links.append(a);
     });
@@ -405,7 +408,7 @@
     card.dir = I.dir;
     const logo = el('img', 'st-logo'); logo.src = 'icons/icon-192.png'; logo.alt = '';
     const list = el('ul', 'st-perm-list');
-    [['📍', 'موقعك', 'لمواقيت الصلاة واتجاه القبلة بدقة. يبقى على جهازك.'],
+    [['📍', 'موقعك', 'لمواقيت الصلاة واتجاه القبلة بدقة. لا يرسل التطبيق موقعك الدقيق إلى أحد، إلا إذا بحثت عن المساجد القريبة.'],
       ['🔔', 'الإشعارات', 'للأذان وتذكيراتك في وقتها.']].forEach(([icon, title, why]) => {
       const li = el('li');
       const txt = el('span');

@@ -655,7 +655,7 @@
     const h = $('pAutoHint');
     if (!h) return;
     h.textContent = !H.auto ? T('المواقيت للمدينة التي اخترتها، ولا تتغير إذا سافرت.')
-      : hasFix() ? T('تتغير المواقيت والتاريخ وحدها إذا انتقلت إلى مكان آخر. موقعك يبقى على جهازك ولا يُرسل إلى أحد.')
+      : hasFix() ? T('تتغير المواقيت والتاريخ وحدها إذا انتقلت إلى مكان آخر. لا يزامن التطبيق موقعك الدقيق، ولا يرسله إلى أحد إلا إذا بحثت عن المساجد القريبة.')
       : T('اضغط «استخدم موقعي الحالي» مرة واحدة، لتتبع المواقيت مكانك من بعدها.');
   }
   // On the phone: the location with the app closed, so the adhan follows a journey even when the app
@@ -670,7 +670,7 @@
     row.hidden = false;
     ask.hidden = !!r.background;
     hint.textContent = r.background ? T('تتبع المواقيت مكانك والتطبيق مغلق أيضاً.')
-      : T('ليتغير الأذان وأنت مسافر والتطبيق مغلق، اختر «السماح طوال الوقت» في الصفحة التي تفتح.');
+      : T('إذا وافقت، يقرأ التطبيق موقع جهازك كل نصف ساعة تقريباً، حتى وهو مغلق أو غير مستخدم، لتتغير مواقيت الأذان معك إذا سافرت. ولا يرسل هذا الموقع إلى أحد. للموافقة اختر «السماح طوال الوقت» في الصفحة التي تفتح.');
   }
   const bgAsk = $('pBgAsk');
   if (bgAsk) bgAsk.addEventListener('click', async () => {
@@ -693,6 +693,12 @@
   window.noonAstro = {
     tzOffset: (epoch) => tzOffset(epoch, resolved().tz),
     snapshot,
+    // The listed city the times are for (the nearest one while they follow the device), never the exact
+    // spot: for «around the chosen city» in js/tools.js, a search that leaves the device.
+    city: () => {
+      const here = hasFix(), c = countryOf(here ? H.country : P.country), ct = c.cities[here ? H.city : P.city] || c.cities[0];
+      return { name: T(ct[0]), lat: ct[1], lon: ct[2] };
+    },
     open: openPanel,
     // For the phone's own booking when the app is closed (js/native.js → AdhanPlan.java).
     planInput: () => {

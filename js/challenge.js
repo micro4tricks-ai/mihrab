@@ -105,7 +105,7 @@
     const mt = textInput(defaultTitle());
     mt.addEventListener('input', () => { mt.dataset.edited = '1'; });
     const mn = textInput(myName());
-    mb.append(field('نوع التحدي', kind), field('الهدف للمجموعة كلها', goal), field('المدة', days), field('اسم التحدي', mt), field('اسمك', mn),
+    mb.append(field('نوع التحدي', kind), field('الهدف للمجموعة كلها', goal), field('المدة', days), field('اسم التحدي', mt), field('اسمك كما يراه الآخرون', mn),
       button('btn btn-primary', T('ابدأ'), async (ev) => {
         const btn = ev.currentTarget;
         const g = Math.round(Number(goal.value));

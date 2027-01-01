@@ -181,6 +181,8 @@
       const key = n.nodeValue.trim();
       if (key && has(key)) n.nodeValue = n.nodeValue.replace(key, dict[key]);
     });
+    // The privacy page is in Arabic, then in English: the other languages open its English part.
+    document.querySelectorAll('a[data-en-href]').forEach((a) => { a.href = a.dataset.enHref; });
     document.querySelectorAll('[aria-label], [title], [placeholder]').forEach((el) => {
       ['aria-label', 'title', 'placeholder'].forEach((a) => {
         const v = el.getAttribute(a);

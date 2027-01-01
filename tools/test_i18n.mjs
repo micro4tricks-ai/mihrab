@@ -109,6 +109,18 @@ test('every language has every phrase the English dictionary has', () => {
   }
 });
 
+test('every Arabic text of index.html is translated in every language', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8').replace(/<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1>/g, '');
+  const body = html.slice(html.indexOf('<body'));
+  const texts = [...body.matchAll(/>([^<>]*[؀-ۿ][^<>]*)</g), ...body.matchAll(/\b(?:aria-label|title|placeholder)="([^"]*[؀-ۿ][^"]*)"/g)].map((m) => m[1].trim());
+  assert.ok(texts.length > 150, `only ${texts.length} texts found`);
+  for (const code of ['en', 'ur', 'id', 'tr', 'es']) {
+    const dict = load(code)._dict();
+    const missing = [...new Set(texts)].filter((t) => !(t in dict));
+    assert.equal(missing.length, 0, `${code} lacks ${missing.length}: ${missing.slice(0, 5).join(' | ')}`);
+  }
+});
+
 test('the adhkar translations belong to real adhkar and are not empty', () => {
   const win = {};
   new Function('window', readFileSync(new URL('../js/adhkar-data.js', import.meta.url), 'utf8'))(win);

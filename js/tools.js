@@ -147,6 +147,8 @@
   // ---- nearby mosques (OpenStreetMap) ----
   function mosques(root, backBtn) {
     head(root, backBtn, 'المساجد القريبة', 'قد لا تكون كل المساجد مسجّلة في الخريطة.');
+    // The one tool that sends a place off the device: said before the buttons that do it.
+    root.append(el('p', 'hint', T('عند البحث تُرسَل إحداثيات المكان الذي تبحث حوله (موقعك أو المدينة) إلى خوادم عامة تبحث في خرائط OpenStreetMap، وإلى خرائط جوجل إذا فتحتها من هنا.')));
     const bar = el('div', 'lib-bar');
     const radius = el('select');
     [[1000, '١ كم'], [3000, '٣ كم'], [5000, '٥ كم'], [10000, '١٠ كم']].forEach(([v, t]) => radius.append(new Option(T(t), String(v))));
@@ -160,7 +162,7 @@
         () => list.replaceChildren(el('p', 'hint', T('تعذّر الوصول إلى موقعك. جرّب البحث حول المدينة المختارة.'))), { timeout: 15000, maximumAge: 300000 });
     });
     const city = button('btn btn-quiet', T('حول المدينة المختارة'), () => {
-      const p = window.noonAstro && window.noonAstro.snapshot(Date.now()).place;
+      const p = window.noonAstro && window.noonAstro.city();
       if (p) run(p.lat, p.lon);
     });
     const r = el('label', 'field'); r.append(el('span', '', T('المسافة')), radius);
@@ -266,7 +268,7 @@
 
   // ---- backup ----
   function backup(root, backBtn) {
-    head(root, backBtn, 'نسخة احتياطية', 'احفظ مهامك وإعداداتك وقراءتك في ملف، واسترجعها على أي جهاز من غير حساب.');
+    head(root, backBtn, 'نسخة احتياطية', 'احفظ مهامك وملاحظاتك وسجلاتك وقراءتك وإعداداتك في ملف، واسترجعها على أي جهاز من غير حساب.');
     // Never the sign-in (the session and whatever the sync library keeps beside it): a backup file may be shared.
     // The sign-in and the device's own location (js/astro.js noon-here) never leave the device in a backup.
     const private_ = (k) => k.startsWith('noon-sweep-auth') || k === 'noon-here';
@@ -326,7 +328,7 @@
       setTimeout(() => location.reload(), 1200);
     });
     const row = el('div', 'salah-links'); row.append(save, restore, file);
-    root.append(row, el('p', 'hint', `${T('عدد العناصر المحفوظة على هذا الجهاز')}: ${I.num(keys().length)}`));
+    root.append(el('p', 'hint', T('الملف غير مشفّر: من يفتحه يقرأ ما فيه، ومنه سجل الصلوات والصيام ومبالغ حاسبة الزكاة، فاحفظه في مكان آمن. وليس فيه بيانات الدخول إلى حسابك ولا موقعك الدقيق.')), row, el('p', 'hint', `${T('عدد العناصر المحفوظة على هذا الجهاز')}: ${I.num(keys().length)}`));
   }
 
   function render(name, root, backBtn) {

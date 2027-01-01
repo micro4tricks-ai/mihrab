@@ -71,6 +71,17 @@ test('a place found on the device follows it: a wander of the GPS changes nothin
   assert.equal(JSON.parse(p.store['noon-here']).country, 'SA');
 });
 
+test('the city a search outside is given is the listed one, never the exact spot', async () => {
+  const p = page({ store: fromGps(RIYADH[0] + 0.21, RIYADH[1] - 0.17) }); // some thirty kilometres from the centre
+  assert.ok(Math.abs(p.place().lat - RIYADH[0] - 0.21) < 1e-9, 'the times are worked out for the exact spot');
+  assert.deepEqual([p.A.city().lat, p.A.city().lon], RIYADH);
+  p.fix = [JEDDAH[0] + 0.1, JEDDAH[1]];
+  await p.A._follow.follow();
+  assert.deepEqual([p.A.city().lat, p.A.city().lon], JEDDAH, 'on a journey, the listed city nearest to it');
+  const chosen = page({ store: { 'noon-sweep-place': JSON.stringify({ country: 'EG', city: 0, method: '', asr: 1, custom: null }) } });
+  assert.deepEqual([chosen.A.city().lat, chosen.A.city().lon], [chosen.place().lat, chosen.place().lon], 'a city chosen by hand');
+});
+
 test('a new time zone with no fix to be had: the first city of that zone stands in (a flight)', async () => {
   const p = page({ store: fromGps(...RIYADH) });
   p.fix = RIYADH;
