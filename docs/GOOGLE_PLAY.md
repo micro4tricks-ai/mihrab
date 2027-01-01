@@ -55,6 +55,7 @@ Same key on Play and on the website means people can move between the two withou
 | Personal info → Name | Yes | Optional (display name in a group khatma or challenge) | App functionality |
 | App activity → Other user-generated content (tasks, notes, habits, reminders, review cards, focus log, prayer and fasting logs, memorisation, bookmarks, highlights, settings) | Yes | Optional (sync) | App functionality |
 | Financial info → Other financial info (the amounts typed in the zakat calculator) | Yes | Optional (sync) | App functionality |
+| Location → Approximate location (the synced settings hold the chosen city, or the listed city nearest to the phone after "Use my current location") | Yes | Optional (sync) | App functionality |
 | Location → Precise location | **Yes, but not stored** — only when the user uses "Nearby mosques", sent to public servers that search OpenStreetMap data; mark "processed ephemerally" | Optional | App functionality |
 
 Everything else (health, messages, photos, contacts, identifiers, analytics, crash logs): **No**.
