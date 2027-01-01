@@ -194,6 +194,7 @@
 .hint { margin: 0; color: var(--ink-faint); }
 .error { margin: 0; color: var(--danger); font-size: var(--fs-2); }
 .check { display: flex; align-items: center; gap: 8px; font-size: var(--fs-3); }
+.pp-bg { display: grid; gap: 8px; justify-items: start; }
 .check input { width: 16px; height: 16px; accent-color: var(--done); }
 .form-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 /* Task list */

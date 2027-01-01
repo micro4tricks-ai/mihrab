@@ -300,5 +300,5 @@ body.fm-open .dock :is(.dock-toggle, .dock-now, label) { color: #F6E9CB; }
 .st-cr-meta > * { display: inline-flex; align-items: center; min-height: 32px; font-size: var(--fs-3); }
 .st-cr-lic { font-weight: 600; color: var(--ink); }
 .st-ico-focus, .st-ico-fonts, .st-ico-today { background: color-mix(in srgb, var(--goldline) 20%, var(--paper)); color: var(--gold-text); }
-.st-cr-meta a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
+.st-cr-meta a, .sync-panel .hint a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
 .credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

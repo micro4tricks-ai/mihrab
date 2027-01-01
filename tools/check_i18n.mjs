@@ -1,6 +1,6 @@
 // For each language file in js/lang/: finds Arabic phrases entered twice (the later one silently
-// wins), phrases the code passes to T('…') that have no translation yet, and (for the languages
-// after English) phrases of the English file that are missing.
+// wins), phrases the code passes to T('…') and sentences written in it that have no translation yet,
+// and (for the languages after English) phrases of the English file that are missing.
 // Usage: node tools/check_i18n.mjs
 import { readFileSync, readdirSync } from 'node:fs';
 
@@ -19,6 +19,11 @@ const used = new Map();
 for (const f of readdirSync(dir).filter((n) => n.endsWith('.js') && n !== 'i18n.js')) {
   const code = readFileSync(new URL(f, dir), 'utf8');
   for (const m of code.matchAll(/\bT\('((?:[^'\\]|\\.)*[؀-ۿ](?:[^'\\]|\\.)*)'\)/g)) {
+    if (!used.has(m[1])) used.set(m[1], f);
+  }
+  // A sentence that reaches the screen another way (a list, the head() of a page): it ends with a full
+  // stop or a question mark.
+  for (const m of code.replace(/^\s*\/\/.*$/gm, '').matchAll(/'((?:[^'\\\n]|\\.)*[؀-ۿ](?:[^'\\\n]|\\.)*[.؟])'/g)) {
     if (!used.has(m[1])) used.set(m[1], f);
   }
 }

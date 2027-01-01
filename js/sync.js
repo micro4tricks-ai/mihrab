@@ -396,11 +396,16 @@
     confirmBox = document.createElement('div');
     confirmBox.className = 'sync-confirm';
     const p = document.createElement('p');
-    p.textContent = `${T('فتحت رابط دخول لحساب')} ${user.email || ''}. ${T('هل تريد مزامنة بيانات هذا الجهاز (المهام والإعدادات) مع هذا الحساب؟')}`;
+    p.textContent = `${T('فتحت رابط دخول لحساب')} ${user.email || ''}. ${T('هل تريد مزامنة بيانات التطبيق على هذا الجهاز مع هذا الحساب؟')}`;
     const yes = document.createElement('button'); yes.type = 'button'; yes.className = 'btn btn-primary'; yes.textContent = T('نعم، هذا حسابي');
     const no = document.createElement('button'); no.type = 'button'; no.className = 'btn btn-quiet'; no.textContent = T('ليس حسابي');
     yes.addEventListener('click', () => { start(); renderUI(); });
-    no.addEventListener('click', async () => { hideConfirm(); await client.auth.signOut(); renderUI(T('خرجنا من ذلك الحساب. بياناتك بقيت على هذا الجهاز ولم تُرسَل.')); });
+    no.addEventListener('click', async () => {
+      await client.auth.signOut();
+      if (user) { renderUI(T('تعذّر الاتصال. تأكد من الإنترنت وحاول مرة أخرى.')); return; } // as in syncOut below
+      hideConfirm();
+      renderUI(T('خرجنا من ذلك الحساب. بياناتك بقيت على هذا الجهاز ولم تُرسَل.'));
+    });
     const row = document.createElement('div'); row.className = 'form-actions'; row.append(yes, no);
     confirmBox.append(p, row);
     $('syncSignedIn').prepend(confirmBox);
@@ -412,7 +417,7 @@
     confirmBox = document.createElement('div');
     confirmBox.className = 'sync-confirm';
     const p = document.createElement('p');
-    p.textContent = `${T('البيانات على هذا الجهاز (المهام والإعدادات) كانت تُزامَن مع حساب آخر، وأنت الآن في حساب')} ${user.email || ''}. ${T('هل تدمجها في هذا الحساب، أم تبدأ من بياناته؟')}`;
+    p.textContent = `${T('بيانات التطبيق على هذا الجهاز كانت تُزامَن مع حساب آخر، وأنت الآن في حساب')} ${user.email || ''}. ${T('هل تدمجها في هذا الحساب، أم تبدأ من بياناته؟')}`;
     const merge = document.createElement('button'); merge.type = 'button'; merge.className = 'btn btn-primary'; merge.textContent = T('ادمجها في هذا الحساب');
     const fresh = document.createElement('button'); fresh.type = 'button'; fresh.className = 'btn btn-quiet'; fresh.textContent = T('ابدأ من بيانات هذا الحساب (مع نسخة احتياطية على الجهاز)');
     merge.addEventListener('click', () => { start(true); renderUI(); });
@@ -538,9 +543,11 @@
   $('syncNow').addEventListener('click', () => syncNow());
   $('syncOut').addEventListener('click', async () => {
     await client.auth.signOut();
+    // Offline with an expired session the library keeps the account: still signed in, so say so.
+    if (user) { renderUI(T('تعذّر الاتصال. تأكد من الإنترنت وحاول مرة أخرى.')); return; }
     meta = { ts: meta.ts, base: {}, tombs: {} };
     saveMeta();
-    renderUI(T('سجّلت الخروج. مهامك باقية على هذا الجهاز.'));
+    renderUI(T('سجّلت الخروج. بياناتك باقية على هذا الجهاز، وما زُومِن منها باقٍ في حسابك.'));
   });
 
   // For the group khatma (js/khatma.js): the same client and the signed-in account.

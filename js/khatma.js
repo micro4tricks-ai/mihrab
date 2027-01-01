@@ -87,7 +87,7 @@
     make.append(el('h3', 'st-group-name', T('ابدأ ختمة جديدة')));
     const mb = el('div', 'st-list st-pad');
     const [mtF, mt] = field('اسم الختمة', T('ختمة العائلة'));
-    const [mnF, mn] = field('اسمك', myName());
+    const [mnF, mn] = field('اسمك كما يراه الآخرون', myName());
     mb.append(mtF, mnF, button('btn btn-primary', T('ابدأ'), async () => {
       if (!mt.value.trim() || !mn.value.trim()) { toast(T('اكتب اسم الختمة واسمك.')); return; }
       keepName(mn.value.trim());

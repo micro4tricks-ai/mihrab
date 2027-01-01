@@ -78,7 +78,7 @@ It runs in any browser, installs as an app on phones, tablets and computers, wor
 
 | | |
 |---|---|
-| 📍 **Prayer times that follow you (3.1)** | Move to another town and the prayer times, the date and the adhan change by themselves. On Android this also works with the app closed: after a change of time zone, and inside the country if you allow location in the background. Your exact location stays on your device, unless you use "Nearby mosques". |
+| 📍 **Prayer times that follow you (3.1)** | Move to another town and the prayer times, the date and the adhan change by themselves. On Android this also works with the app closed: after a change of time zone, and inside the country if you allow location in the background. The app does not sync your exact location, and sends it to no one unless you use "Nearby mosques". |
 | 📚 **A bigger library, by scholar (3.0)** | 417 books, 246 of them by contemporary scholars. Browse them by scholar, read the six hadith books with their commentaries, follow a student's path, or search inside the books of one scholar or subject. |
 | 🔍 **Published fatwas (3.0)** | A search that shows each fatwa in the mufti's own words, with its source. The app writes no answers of its own, and your question is neither saved nor sent. |
 | 🐧 **Linux (December 2026)** | The computer program now comes for Linux too, beside Windows and macOS. |
@@ -252,7 +252,7 @@ Bug reports and ideas are welcome: [open an issue](https://github.com/micro4tric
 
 ## Privacy
 
-Without sync, everything stays on your device, with one exception: when you use "Nearby mosques", the location you search around is sent to public servers that search OpenStreetMap data (Overpass). With sync, what you keep in the app (tasks, notes, stray thoughts, habits, reminders, review cards, the focus log, the prayer and fasting logs, adhkar counts, memorisation, reading progress, bookmarks, highlights, favourite books, saved hadiths, the amounts typed in the zakat calculator, and your settings with the chosen city, or the listed city nearest to you if you used your location) is stored in the project's Supabase database behind row-level security, so each account reads only its own data. The [privacy policy](https://micro4tricks-ai.github.io/mihrab/privacy.html) has the full list. **No ads, no analytics, no tracking.** Your audio folder is played from your device and never uploaded.
+Without sync, the app sends your data to no one, with one exception: when you use "Nearby mosques", the location you search around is sent to public servers that search OpenStreetMap data (Overpass). On Android, the phone's own backup, if you have it on, may keep a copy of the app's data in your Google account. With sync, what you keep in the app (tasks, notes, stray thoughts, habits, reminders, review cards, the focus log, the prayer and fasting logs, adhkar counts, memorisation, reading progress, bookmarks, highlights, favourite books, saved hadiths, the amounts typed in the zakat calculator, and your settings with the chosen city, or the listed city nearest to you if you used your location) is stored in the project's Supabase database behind row-level security, so each account reads only its own data. The [privacy policy](https://micro4tricks-ai.github.io/mihrab/privacy.html) has the full list. **No ads, no analytics, no tracking.** Your audio folder is played from your device and never uploaded.
 
 ## Sources and credits
 
@@ -284,7 +284,7 @@ The code is released under the [MIT License](LICENSE). Texts, recordings, broadc
 
 ### الجديد
 
-- **مواقيت تتبع مكانك (٣٫١):** إذا انتقلت إلى مدينة أخرى تغيّرت مواقيت الصلاة والتاريخ والأذان وحدها. وعلى أندرويد يحدث ذلك والتطبيق مغلق أيضاً: عند تغيّر المنطقة الزمنية، وداخل البلد إذا سمحت للتطبيق بمعرفة موقعك طوال الوقت. ويبقى موقعك الدقيق على جهازك، إلا إذا استعملت «المساجد القريبة».
+- **مواقيت تتبع مكانك (٣٫١):** إذا انتقلت إلى مدينة أخرى تغيّرت مواقيت الصلاة والتاريخ والأذان وحدها. وعلى أندرويد يحدث ذلك والتطبيق مغلق أيضاً: عند تغيّر المنطقة الزمنية، وداخل البلد إذا سمحت للتطبيق بمعرفة موقعك طوال الوقت. ولا يزامن التطبيق موقعك الدقيق، ولا يرسله إلى أحد إلا إذا استعملت «المساجد القريبة».
 - **مكتبة أكبر، مرتّبة بحسب العالِم (٣٫٠):** ٤١٧ كتاباً، منها ٢٤٦ كتاباً لعلماء معاصرين. تصفّحها بحسب العالِم، واقرأ الكتب الستة مع شروحها، واتبع منهجاً لطالب العلم، وابحث داخل كتب عالِم أو موضوع.
 - **الفتاوى (٣٫٠):** بحث في فتاوى منشورة تُعرض بنصّها ومفتيها ومصدرها. لا يكتب التطبيق جواباً من عنده، ولا يُحفظ سؤالك ولا يُرسل.
 - **برنامج لينكس (ديسمبر ٢٠٢٦):** صار برنامج الكمبيوتر متاحاً للينكس مع ويندوز والماك.
